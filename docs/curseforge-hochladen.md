@@ -31,7 +31,20 @@ Projekt-ID: 1909180 (steht als `X-Curse-Project-ID` in `VuloPlates.toc`).
 2. Das eigene Ziel mit Schwächungszaubern und dem Überwältigen-Symbol.
 3. Das Einstellungsfenster mit der Vorschau oben.
 
-## Neue Version packen
+## Automatisch hochladen (wie bei VuloBiom)
 
-`## Version` in `VuloPlates.toc` und den Abschnitt in `CHANGELOG.md` anpassen,
-committen, dann `python3 tools/pack.py`. Die ZIP liegt in `../_release/`.
+Einmalig:
+
+1. GitHub-Repo `mrvulo/VuloPlates` anlegen und den Code hochladen.
+2. Auf https://legacy.curseforge.com/account/api-tokens einen Token erzeugen.
+3. Ihn im Repo unter Settings, Secrets and variables, Actions als
+   `CF_API_KEY` speichern. Er steht nie in einer Datei und nie in einem Chat.
+
+Danach je Version: `## Version` in `VuloPlates.toc` und den Abschnitt in
+`CHANGELOG.md` anpassen, committen, `git tag vX.Y.Z` und den Tag pushen. Der Packager
+(`.github/workflows/release.yml`, `.pkgmeta`) lädt sie zu CurseForge und GitHub
+hoch. Eine Version, die schon von Hand hochgeladen wurde, bekommt keinen Tag.
+
+## Von Hand packen
+
+`python3 tools/pack.py`. Die ZIP liegt in `../_release/`.
