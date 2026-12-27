@@ -6,6 +6,9 @@
 -- the game's own fonts, so only the plates' font can be chosen.
 local _, ns = ...
 
+-- The profile page shares this one module and asks no questions about it.
+ns.SINGLE_MODULE = "nameplates"
+
 local function saved()
     local fonts = ns.db and ns.db.global and ns.db.global.fonts
     return fonts and fonts.modules and fonts.modules.nameplates

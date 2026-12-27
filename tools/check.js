@@ -19,7 +19,7 @@ const OWN = new Set(["VuloPlatesDB", "VuloPlatesCharDB", "SLASH_VULOPLATES1"]);
 const keys = new Set();
 for (const f of onDisk) {
   const text = read(f), ours = !f.startsWith("Shared/Libs/");
-  if (f.startsWith("Shared/") && ours && /VuloForeverUI|VFUI|vfui/.test(text.split("\n").slice(1).join("\n")))
+  if (f.startsWith("Shared/") && ours && /VuloForeverUI|VFUI|vfui/.test(text.split("\n").slice(1).join("\n").replace(/!VFUI/g, "")))
     errors.push(f + ": still names VuloForeverUI");
   let ast;
   try { ast = lp.parse(text, { luaVersion: "5.1", scope: true }); } catch (e) { errors.push(f + ": " + e.message); continue; }

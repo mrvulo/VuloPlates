@@ -13,5 +13,9 @@ Enemy nameplates for **World of Warcraft: Forever**.
 
 `/vuloplates` opens the settings.
 
+Coming from VuloForeverUI: log in once with both addons switched on, then switch
+VuloForeverUI off. Your nameplate profiles are there. A profile string from
+VuloForeverUI can be imported at any time.
+
 VuloForeverUI has the same nameplates built in. With both installed,
 VuloForeverUI shows them and VuloPlates does nothing.

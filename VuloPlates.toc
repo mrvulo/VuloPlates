@@ -84,5 +84,6 @@ Shared\Modules\Nameplates\Preview.lua
 Shared\Modules\Nameplates\Import.lua
 Shared\Modules\Nameplates\Options.lua
 Shared\Modules\Profiles.lua
+Own\Takeover.lua
 Own\Settings.lua
 Own\Init.lua

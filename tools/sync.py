@@ -33,6 +33,7 @@ OWN_AT = {
     "Own/Boot.lua": "Core/Namespace.lua",
     "Own/Locales.lua": "Locales/ptBR.lua",
     "Own/Host.lua": "UI/OptionsBuilder/Page.lua",
+    "Own/Takeover.lua": "Modules/Profiles.lua",
     "Own/Settings.lua": "Modules/Profiles.lua",
     "Own/Init.lua": None,
 }
@@ -45,9 +46,12 @@ read = lambda p: open(p, encoding="utf8").read()
 def rename(s):
     s = s.replace("uloForeverUI", "uloPlates")
     s = re.sub(r"(?<![A-Za-z])/vfui\b", "/vuloplates", s)
+    # "!VFUI1" / "!VFUI2" start a profile string: one format, so a string from
+    # either addon can be imported in the other
+    s = s.replace("!VFUI", "\0")
     s = s.replace("VFUI", "VPLATES").replace("vfui", "vplates").replace("Vfui", "Vplates")
     s = s.replace("VCDropdownPopup", "VuloPlatesDropdownPopup").replace("VuloOptionsRowPopup", "VuloPlatesRowPopup")
-    return s
+    return s.replace("\0", "!VFUI")
 
 
 def shipped(text):

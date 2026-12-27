@@ -229,8 +229,8 @@ local function b64decode(s)
     return table.concat(out)
 end
 
-local PROFILE_STRING_PREFIX  = "!VPLATES1"   -- legacy: serializer + plain base64
-local PROFILE_STRING_PREFIX2 = "!VPLATES2"   -- serializer + deflate + printable encoding
+local PROFILE_STRING_PREFIX  = "!VFUI1"   -- legacy: serializer + plain base64
+local PROFILE_STRING_PREFIX2 = "!VFUI2"   -- serializer + deflate + printable encoding
 local LibDeflate = _G.LibStub and _G.LibStub:GetLibrary("LibDeflate", true)
 
 -- the name travels inside the string: strip UI escapes/control chars and
