@@ -1,6 +1,6 @@
 # Builds and publishes a release whenever a version tag is pushed:
 #
-#     git tag v0.2.0 && git push --tags
+#     git tag v0.1.1 && git push --tags
 #
 # What it needs, once:
 #   * `## X-Curse-Project-ID: <id>` in VuloPlates.toc -- the number

@@ -33,7 +33,7 @@ Projekt-ID: 1909180 (steht als `X-Curse-Project-ID` in `VuloPlates.toc`).
 
 ## Automatisch hochladen (wie bei VuloBiom)
 
-Einmalig:
+Einmalig (erledigt am 27.12.2026):
 
 1. GitHub-Repo `mrvulo/VuloPlates` anlegen und den Code hochladen.
 2. Auf https://legacy.curseforge.com/account/api-tokens einen Token erzeugen.
@@ -43,7 +43,8 @@ Einmalig:
 Danach je Version: `## Version` in `VuloPlates.toc` und den Abschnitt in
 `CHANGELOG.md` anpassen, committen, `git tag vX.Y.Z` und den Tag pushen. Der Packager
 (`.github/workflows/release.yml`, `.pkgmeta`) lädt sie zu CurseForge und GitHub
-hoch. Eine Version, die schon von Hand hochgeladen wurde, bekommt keinen Tag.
+hoch. Eine Version, die schon von Hand hochgeladen wurde, bekommt keinen Tag:
+0.1.0 kam von Hand, der erste Tag ist also `v0.1.1`.
 
 ## Von Hand packen
 
