@@ -8,7 +8,7 @@
 ## SavedVariables: VuloPlatesDB
 ## SavedVariablesPerCharacter: VuloPlatesCharDB
 ## OptionalDeps: VuloForeverUI
-## IconTexture: Interface\AddOns\VuloPlates\Media\Icons\modules\nameplates
+## IconTexture: Interface\AddOns\VuloPlates\Media\Icons\vuloplates
 
 Shared\Libs\LibStub\LibStub.lua
 Shared\Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua

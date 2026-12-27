@@ -37,6 +37,8 @@ OWN_AT = {
     "Own/Settings.lua": "Modules/Profiles.lua",
     "Own/Init.lua": None,
 }
+# art of this addon alone (tools/gen_logo.js): never taken for a leftover copy
+OWN_ART = {"Media/Icons/vuloplates.tga"}
 # the nameplates come first: the window opens on the first module there is
 FIRST = re.compile(r"^Modules/Nameplates/")
 
@@ -160,7 +162,7 @@ def main():
         for d, _, fs in os.walk(os.path.join(ROOT, top)):
             for f in fs:
                 rel = os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/")
-                if rel not in files:
+                if rel not in files and rel not in OWN_ART:
                     stale.append("gone: " + rel)
                     if not check:
                         os.remove(os.path.join(d, f))
