@@ -27,6 +27,8 @@ frame:SetScript("OnEvent", function(_, event, name)
         return                          -- Storage.lua saves on its own
     else
         ns.isInitialised = true
+        ns.UI:AddGameMenuButton()
+        ns.UI:RegisterGameOptions()
         ns.RestoreOrphanCVars()
         if ns.RestoreProfileKeybinds then ns:RestoreProfileKeybinds() end
         for _, n in ipairs(ns.migrationNotes or {}) do ns:Print(unpack(n)) end

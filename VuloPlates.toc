@@ -68,6 +68,8 @@ Shared\UI\OptionsBuilder\Group.lua
 Shared\UI\OptionsBuilder\Reveal.lua
 Shared\UI\OptionsBuilder\Page.lua
 Own\Host.lua
+Shared\UI\GameMenuButton.lua
+Shared\UI\GameOptions.lua
 Shared\Modules\Nameplates\Nameplates.lua
 Shared\Modules\Nameplates\Suppress.lua
 Shared\Modules\Nameplates\Health.lua

@@ -5,7 +5,9 @@
 First version: the nameplates of VuloForeverUI as an addon of their own.
 
 - Health, texts, cast bar, threat colours, debuffs, target and focus effects,
-  with every setting they have in VuloForeverUI. Settings: /vuloplates.
+  with every setting they have in VuloForeverUI.
+- The settings open from the game menu (Escape), from Options, AddOns, or with
+  /vuloplates.
 - Your profiles from VuloForeverUI come along: log in once with both switched on,
   then switch VuloForeverUI off. Later they can be taken over one by one under
   Settings, and profile strings work in both addons.

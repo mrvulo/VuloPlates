@@ -218,6 +218,7 @@ ns:RegisterLocale("ruRU", function() return {
     ["Only Dispellable"] = "Только рассеиваемые",
     ["|cffaaaaaaThe game decides which auras a nameplate may show and draws them itself; these settings say where they go and how many.|r"] = "|cffaaaaaaИгра сама решает, какие ауры может показывать индикатор здоровья, и рисует их; эти настройки определяют место и количество.|r",
     ["Order"] = "Порядок",
+    ["Layout"] = "Расположение",
     ["Always shown"] = "Всегда показывать",
     ["In combat"] = "В бою",
     ["Out of combat"] = "Вне боя",
@@ -441,5 +442,8 @@ ns:RegisterLocale("ruRU", function() return {
     ["Unit Frames"] = "Рамки юнитов",
     ["PvP"] = "PvP",
     ["Class-colored border"] = "Рамка цвета класса",
+    ["Macros"] = "Макросы",
     ["Expand"] = "Развернуть",
+    ["The settings have a window of their own. It also opens with %s in the chat."] = "У настроек есть своё окно. Оно открывается и командой %s в чате.",
+    ["Open settings"] = "Открыть настройки",
 } end)

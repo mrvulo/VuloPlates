@@ -11,7 +11,8 @@ Enemy nameplates for **World of Warcraft: Forever**.
 - Profiles per class, and strings to share them
 - German, English, French, Spanish, Portuguese (Brazil), Russian
 
-`/vuloplates` opens the settings.
+The settings open from the game menu (Escape), from Options, AddOns, or with
+`/vuloplates`.
 
 Coming from VuloForeverUI: log in once with both addons switched on, then switch
 VuloForeverUI off. Your nameplate profiles are there. A profile string from

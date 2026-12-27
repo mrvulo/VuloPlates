@@ -218,6 +218,7 @@ ns:RegisterLocale("esES", function() return {
     ["Only Dispellable"] = "Solo disipables",
     ["|cffaaaaaaThe game decides which auras a nameplate may show and draws them itself; these settings say where they go and how many.|r"] = "|cffaaaaaaEl juego decide qué auras puede mostrar una placa de nombre y las dibuja él mismo; estos ajustes indican dónde van y cuántas.|r",
     ["Order"] = "Orden",
+    ["Layout"] = "Disposición",
     ["Always shown"] = "Siempre visible",
     ["In combat"] = "En combate",
     ["Out of combat"] = "Fuera de combate",
@@ -441,5 +442,8 @@ ns:RegisterLocale("esES", function() return {
     ["Unit Frames"] = "Marcos de unidad",
     ["PvP"] = "JcJ",
     ["Class-colored border"] = "Borde con color de clase",
+    ["Macros"] = "Macros",
     ["Expand"] = "Desplegar",
+    ["The settings have a window of their own. It also opens with %s in the chat."] = "Los ajustes tienen su propia ventana. También se abre con %s en el chat.",
+    ["Open settings"] = "Abrir ajustes",
 } end)

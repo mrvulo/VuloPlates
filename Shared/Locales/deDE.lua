@@ -218,6 +218,7 @@ ns:RegisterLocale("deDE", function() return {
     ["Only Dispellable"] = "Nur entfernbare",
     ["|cffaaaaaaThe game decides which auras a nameplate may show and draws them itself; these settings say where they go and how many.|r"] = "|cffaaaaaaDas Spiel entscheidet, welche Auren eine Namensplakette zeigen darf, und zeichnet sie selbst; diese Einstellungen sagen nur, wohin sie kommen und wie viele.|r",
     ["Order"] = "Reihenfolge",
+    ["Layout"] = "Anordnung",
     ["Always shown"] = "Immer sichtbar",
     ["In combat"] = "Im Kampf",
     ["Out of combat"] = "Außerhalb des Kampfes",
@@ -441,5 +442,8 @@ ns:RegisterLocale("deDE", function() return {
     ["Unit Frames"] = "Einheitenfenster",
     ["PvP"] = "PvP",
     ["Class-colored border"] = "Rahmen in Klassenfarbe",
+    ["Macros"] = "Makros",
     ["Expand"] = "Aufklappen",
+    ["The settings have a window of their own. It also opens with %s in the chat."] = "Die Einstellungen haben ein eigenes Fenster. Es öffnet sich auch mit %s im Chat.",
+    ["Open settings"] = "Einstellungen öffnen",
 } end)

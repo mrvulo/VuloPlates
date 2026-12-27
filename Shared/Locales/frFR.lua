@@ -218,6 +218,7 @@ ns:RegisterLocale("frFR", function() return {
     ["Only Dispellable"] = "Dissipables uniquement",
     ["|cffaaaaaaThe game decides which auras a nameplate may show and draws them itself; these settings say where they go and how many.|r"] = "|cffaaaaaaLe jeu décide quelles auras une barre d'info peut afficher et les dessine lui-même ; ces paramètres indiquent où elles vont et combien.|r",
     ["Order"] = "Ordre",
+    ["Layout"] = "Disposition",
     ["Always shown"] = "Toujours affichée",
     ["In combat"] = "En combat",
     ["Out of combat"] = "Hors combat",
@@ -441,5 +442,8 @@ ns:RegisterLocale("frFR", function() return {
     ["Unit Frames"] = "Cadres d'unité",
     ["PvP"] = "JcJ",
     ["Class-colored border"] = "Bordure de couleur de classe",
+    ["Macros"] = "Macros",
     ["Expand"] = "Déplier",
+    ["The settings have a window of their own. It also opens with %s in the chat."] = "Les réglages ont leur propre fenêtre. Elle s'ouvre aussi avec %s dans la discussion.",
+    ["Open settings"] = "Ouvrir les réglages",
 } end)

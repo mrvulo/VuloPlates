@@ -26,7 +26,7 @@ NOTE = "-- COPY from VuloForeverUI (tools/sync.py). Change it there, not here.\n
 INCLUDE = re.compile(r"^(Libs|Core|UI|Locales)/|^Modules/Nameplates/|^Modules/Profiles\.lua$")
 EXCLUDE = re.compile(
     r"^Core/(Mover/|EditModeMover|Init|Diag|DiagDump|SecretReport|TaintTrace|Profiler|WeaponEnchant|PopupMenu)"
-    r"|^UI/(EditMode/|Setup|Dashboard|GameMenuButton)"
+    r"|^UI/(EditMode/|Setup|Dashboard)"
     r"|^Modules/Nameplates/(FlashProbe|TargetProbe)")
 # our own files: name -> the copied file it is loaded after (None = last)
 OWN_AT = {
