@@ -241,6 +241,8 @@ ns:RegisterLocale("ruRU", function() return {
     ["Execute Threshold"] = "Порог добивания",
     ["Combo Points"] = "Приемы серии",
     ["Shows your combo points under the plate of your target."] = "Показывает ваши приемы серии под индикатором цели.",
+    ["Overpower Ready"] = "Превосходство готово",
+    ["Shows the Overpower icon above your target's nameplate as soon as you can use it: the target has dodged, you are in the right stance and have enough rage."] = "Показывает значок «Превосходства» над индикатором цели, как только его можно применить: цель уклонилась, вы в нужной стойке и у вас достаточно ярости.",
     ["Pip Height"] = "Высота точки",
     ["Nameplates"] = "Индикаторы здоровья",
     ["Border texture"] = "Текстура рамки",

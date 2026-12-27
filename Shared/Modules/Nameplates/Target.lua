@@ -336,6 +336,7 @@ function Target.Apply(plate)
 
     Target.ApplyAlpha(plate)
     NP.Extras.UpdateCombo(plate)
+    NP.Extras.UpdateAlert(plate)
 end
 
 function Target.SetHover(plate, on)
