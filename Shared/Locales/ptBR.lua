@@ -434,6 +434,8 @@ ns:RegisterLocale("ptBR", function() return {
     ["Default"] = "Padrão",
     ["All of your own debuffs"] = "Todas as suas penalidades",
     ["On, every debuff you or your pet cast shows, also those the game does not mark for nameplates (many classic damage-over-time spells). Off, only the marked ones, as on the game's own nameplates."] = "Ligado: aparece cada penalidade sua ou do ajudante, inclusive as que o jogo não marca para placas de nome (muitos danos ao longo do tempo clássicos). Desligado: só as marcadas, como nas placas do jogo.",
+    ["%d h"] = "%d h",
+    ["%d s"] = "%d s",
     ["Select text"] = "Selecionar texto",
     ["Read"] = "Ler",
     ["Ctrl+C copies everything. To copy only a part, switch to Select text."] = "Ctrl+C copia tudo. Para copiar só uma parte, mude para Selecionar texto.",

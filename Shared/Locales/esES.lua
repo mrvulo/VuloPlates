@@ -434,6 +434,8 @@ ns:RegisterLocale("esES", function() return {
     ["Default"] = "Por defecto",
     ["All of your own debuffs"] = "Todos tus perjuicios",
     ["On, every debuff you or your pet cast shows, also those the game does not mark for nameplates (many classic damage-over-time spells). Off, only the marked ones, as on the game's own nameplates."] = "Activado: aparece cada perjuicio tuyo o de tu mascota, también los que el juego no marca para placas de nombre (muchos daños en el tiempo clásicos). Desactivado: solo los marcados, como en las placas del juego.",
+    ["%d h"] = "%d h",
+    ["%d s"] = "%d s",
     ["Select text"] = "Seleccionar texto",
     ["Read"] = "Leer",
     ["Ctrl+C copies everything. To copy only a part, switch to Select text."] = "Ctrl+C lo copia todo. Para copiar solo una parte, cambia a Seleccionar texto.",

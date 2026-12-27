@@ -434,6 +434,8 @@ ns:RegisterLocale("ruRU", function() return {
     ["Default"] = "По умолчанию",
     ["All of your own debuffs"] = "Все свои дебаффы",
     ["On, every debuff you or your pet cast shows, also those the game does not mark for nameplates (many classic damage-over-time spells). Off, only the marked ones, as on the game's own nameplates."] = "Вкл.: показываются все дебаффы от вас или питомца, даже не отмеченные игрой для индикаторов (многие классические периодические заклинания). Выкл.: только отмеченные, как на индикаторах игры.",
+    ["%d h"] = "%d ч",
+    ["%d s"] = "%d с",
     ["Select text"] = "Выделить текст",
     ["Read"] = "Читать",
     ["Ctrl+C copies everything. To copy only a part, switch to Select text."] = "Ctrl+C копирует всё. Чтобы скопировать часть, переключитесь на «Выделить текст».",

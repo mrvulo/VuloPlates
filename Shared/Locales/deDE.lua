@@ -434,6 +434,8 @@ ns:RegisterLocale("deDE", function() return {
     ["Default"] = "Standard",
     ["All of your own debuffs"] = "Alle eigenen Debuffs",
     ["On, every debuff you or your pet cast shows, also those the game does not mark for nameplates (many classic damage-over-time spells). Off, only the marked ones, as on the game's own nameplates."] = "An: Jeder Debuff von dir oder deinem Begleiter erscheint, auch wenn das Spiel ihn nicht für Namensplaketten markiert (viele klassische Schaden-über-Zeit-Zauber). Aus: nur die markierten, wie auf den Plaketten des Spiels.",
+    ["%d h"] = "%d Std.",
+    ["%d s"] = "%d Sek.",
     ["Select text"] = "Text markieren",
     ["Read"] = "Lesen",
     ["Ctrl+C copies everything. To copy only a part, switch to Select text."] = "Strg+C kopiert alles. Um nur einen Teil zu kopieren, auf Text markieren umschalten.",

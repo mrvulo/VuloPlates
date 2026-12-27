@@ -434,6 +434,8 @@ ns:RegisterLocale("frFR", function() return {
     ["Default"] = "Par défaut",
     ["All of your own debuffs"] = "Tous vos affaiblissements",
     ["On, every debuff you or your pet cast shows, also those the game does not mark for nameplates (many classic damage-over-time spells). Off, only the marked ones, as on the game's own nameplates."] = "Activé : chaque affaiblissement lancé par vous ou votre familier s'affiche, même ceux que le jeu ne marque pas pour les barres d'info (nombreux dégâts sur la durée classiques). Désactivé : seulement ceux marqués, comme sur les barres du jeu.",
+    ["%d h"] = "%d h",
+    ["%d s"] = "%d s",
     ["Select text"] = "Sélectionner",
     ["Read"] = "Lire",
     ["Ctrl+C copies everything. To copy only a part, switch to Select text."] = "Ctrl+C copie tout. Pour ne copier qu’une partie, passez à Sélectionner.",
