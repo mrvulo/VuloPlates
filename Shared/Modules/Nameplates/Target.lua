@@ -378,6 +378,7 @@ local function restyle(plate)
 end
 
 function Target.OnTargetChanged()
+    NP.Extras.OnTargetSwitch()
     local old = curTarget
     curTarget = plateOf("target") or nil
     hasTarget = UnitExists("target") and true or false
