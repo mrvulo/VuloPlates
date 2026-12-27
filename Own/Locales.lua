@@ -2,6 +2,8 @@
 local _, ns = ...
 
 ns:RegisterLocale("deDE", function() return {
+    ["VuloForeverUI is active with its nameplates switched off, and VuloPlates stays off beside it. Switch them on there: /vfui nameplates"] = "VuloForeverUI ist aktiv, seine Namensplaketten sind aber ausgeschaltet, und VuloPlates bleibt daneben still. Dort einschalten: /vfui nameplates",
+    ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and take them over under Settings."] = "Deine Plaketten-Profile sind für VuloPlates hinterlegt: Schalte VuloForeverUI aus und übernimm sie unter „Einstellungen“.",
     ["%d nameplate profiles taken over from VuloForeverUI."] = "%d Plaketten-Profile aus VuloForeverUI übernommen.",
     ["This string has no nameplate settings in it."] = "Diese Zeichenkette enthält keine Einstellungen für Namensplaketten.",
     ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and they are there."] = "Deine Plaketten-Profile sind für VuloPlates hinterlegt: Schalte VuloForeverUI aus, dann sind sie da.",
@@ -19,6 +21,8 @@ ns:RegisterLocale("deDE", function() return {
 } end)
 
 ns:RegisterLocale("frFR", function() return {
+    ["VuloForeverUI is active with its nameplates switched off, and VuloPlates stays off beside it. Switch them on there: /vfui nameplates"] = "VuloForeverUI est actif mais ses barres d'info sont désactivées, et VuloPlates reste inactif à côté. À activer là-bas : /vfui nameplates",
+    ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and take them over under Settings."] = "Vos profils de barres d'info sont gardés pour VuloPlates : désactivez VuloForeverUI et reprenez-les dans Réglages.",
     ["%d nameplate profiles taken over from VuloForeverUI."] = "%d profils de barres d'info repris de VuloForeverUI.",
     ["This string has no nameplate settings in it."] = "Cette chaîne ne contient aucun réglage de barres d'info.",
     ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and they are there."] = "Vos profils de barres d'info sont gardés pour VuloPlates : désactivez VuloForeverUI et ils sont là.",
@@ -36,6 +40,8 @@ ns:RegisterLocale("frFR", function() return {
 } end)
 
 ns:RegisterLocale("esES", function() return {
+    ["VuloForeverUI is active with its nameplates switched off, and VuloPlates stays off beside it. Switch them on there: /vfui nameplates"] = "VuloForeverUI está activo con sus placas de nombre desactivadas, y VuloPlates no hace nada a su lado. Actívalas allí: /vfui nameplates",
+    ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and take them over under Settings."] = "Tus perfiles de placas de nombre están guardados para VuloPlates: desactiva VuloForeverUI y tómalos en Ajustes.",
     ["%d nameplate profiles taken over from VuloForeverUI."] = "%d perfiles de placas de nombre tomados de VuloForeverUI.",
     ["This string has no nameplate settings in it."] = "Esta cadena no contiene ajustes de placas de nombre.",
     ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and they are there."] = "Tus perfiles de placas de nombre están guardados para VuloPlates: desactiva VuloForeverUI y ahí estarán.",
@@ -53,6 +59,8 @@ ns:RegisterLocale("esES", function() return {
 } end)
 
 ns:RegisterLocale("ptBR", function() return {
+    ["VuloForeverUI is active with its nameplates switched off, and VuloPlates stays off beside it. Switch them on there: /vfui nameplates"] = "O VuloForeverUI está ativo com as placas de identificação desligadas, e o VuloPlates fica parado ao lado dele. Ligue-as lá: /vfui nameplates",
+    ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and take them over under Settings."] = "Seus perfis de placas de identificação estão guardados para o VuloPlates: desative o VuloForeverUI e traga-os em Configurações.",
     ["%d nameplate profiles taken over from VuloForeverUI."] = "%d perfis de placas de identificação trazidos do VuloForeverUI.",
     ["This string has no nameplate settings in it."] = "Este texto não contém configurações de placas de identificação.",
     ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and they are there."] = "Seus perfis de placas de identificação estão guardados para o VuloPlates: desative o VuloForeverUI e eles estarão lá.",
@@ -70,6 +78,8 @@ ns:RegisterLocale("ptBR", function() return {
 } end)
 
 ns:RegisterLocale("ruRU", function() return {
+    ["VuloForeverUI is active with its nameplates switched off, and VuloPlates stays off beside it. Switch them on there: /vfui nameplates"] = "VuloForeverUI активен, но его индикаторы здоровья выключены, и VuloPlates рядом с ним не работает. Включить там: /vfui nameplates",
+    ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and take them over under Settings."] = "Ваши профили индикаторов сохранены для VuloPlates: выключите VuloForeverUI и перенесите их в «Настройках».",
     ["%d nameplate profiles taken over from VuloForeverUI."] = "Профилей индикаторов здоровья взято из VuloForeverUI: %d.",
     ["This string has no nameplate settings in it."] = "В этой строке нет настроек индикаторов здоровья.",
     ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and they are there."] = "Ваши профили индикаторов сохранены для VuloPlates: выключите VuloForeverUI, и они будут здесь.",

@@ -22,8 +22,11 @@ SOFTWARE.
 
 ---
 
-Third-party notices:
+Third-party parts and their licences:
 
-The contents of the Trinkets/ directory are derived from "TrinketMenu" by
-Nymbia (originally public domain / unlicensed). This code has been renamed
-and adapted for embedding within VuloClassicUI.
+- Shared/Libs/LibSharedMedia-3.0: LGPL v2.1, as stated in its file.
+- Shared/Libs/LibDeflate: zlib License, (c) 2018-2021 Haoqian He, full text in its file.
+- Shared/Libs/LibStub: public domain.
+- Shared/Libs/CallbackHandler-1.0, Shared/Libs/LibDataBroker-1.1: see their files.
+- The module icons in Media/Icons/modules: Lucide, ISC License, see the
+  LICENSE.txt in that folder.

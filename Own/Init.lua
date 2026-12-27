@@ -5,24 +5,6 @@
 local addonName, ns = ...
 local L = ns.L
 
--- The player's own values of the client settings the plates change are kept to
--- be given back. When VuloForeverUI takes over, it finds OUR values in the
--- client and would keep those as the player's; so the real ones go to it, once.
-local function handOver()
-    local suite = _G.VuloForeverUI
-    local kept = type(VuloPlatesDB) == "table" and type(VuloPlatesDB.global) == "table"
-        and VuloPlatesDB.global.heldCVars
-    local mine = type(kept) == "table" and kept.nameplates
-    local perChar = type(VuloPlatesCharDB) == "table" and VuloPlatesCharDB.heldCVars
-    local own = type(perChar) == "table" and perChar.nameplates
-    if not (suite and suite.HeldCVars and suite.db) then return end
-    local theirs = suite.HeldCVars("nameplates")
-    for _, store in ipairs({ mine or {}, own or {} }) do
-        for name, value in pairs(store) do theirs:Set(name, value) end
-        wipe(store)
-    end
-end
-
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
 frame:RegisterEvent("PLAYER_LOGIN")
@@ -38,7 +20,7 @@ frame:SetScript("OnEvent", function(_, event, name)
         ns:EnableModules()
     elseif ns.disabled then
         if ns.Resting() then
-            if event == "PLAYER_LOGIN" then handOver() end
+            if event == "PLAYER_LOGIN" then ns.Takeover.HandOver() end
             ns.Takeover.Capture()       -- at logout again: what was changed since
         end
     elseif event == "PLAYER_LOGOUT" then
@@ -56,8 +38,16 @@ end)
 SLASH_VULOPLATES1 = "/vuloplates"
 SlashCmdList.VULOPLATES = function()
     if ns.Resting() then
-        ns:Print(L["VuloForeverUI is active and shows the nameplates. Its settings: /vfui nameplates"])
-        ns:Print(L["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and they are there."])
+        if _G.VuloForeverUI:IsModuleEnabled("nameplates") then
+            ns:Print(L["VuloForeverUI is active and shows the nameplates. Its settings: /vfui nameplates"])
+        else
+            ns:Print(L["VuloForeverUI is active with its nameplates switched off, and VuloPlates stays off beside it. Switch them on there: /vfui nameplates"])
+        end
+        if ns.Takeover.Follows() then
+            ns:Print(L["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and they are there."])
+        else
+            ns:Print(L["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and take them over under Settings."])
+        end
     elseif not ns.disabled then
         ns.UI:ToggleMainFrame()
     end

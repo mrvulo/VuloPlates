@@ -9,9 +9,11 @@ local _, ns = ...
 -- The profile page shares this one module and asks no questions about it.
 ns.SINGLE_MODULE = "nameplates"
 
-local function saved()
-    local fonts = ns.db and ns.db.global and ns.db.global.fonts
-    return fonts and fonts.modules and fonts.modules.nameplates
+-- db: the saved table itself, for a look before it is loaded into ns.db
+local function saved(db)
+    local global = (db or ns.db or {}).global
+    local fonts = type(global) == "table" and type(global.fonts) == "table" and global.fonts
+    return fonts and type(fonts.modules) == "table" and fonts.modules.nameplates
 end
 
 function ns.ModuleFontPath()
@@ -34,7 +36,7 @@ function ns.SetPlateFont(name)
     fonts.modules.nameplates = name and { font = name } or nil
 end
 
-function ns.GetPlateFont()
-    local o = saved()
+function ns.GetPlateFont(db)
+    local o = saved(db)
     return o and o.font or ""
 end

@@ -4,7 +4,7 @@
 -- and the profiles. The nameplates have their own page, copied with them.
 --
 -- The key is the one the shared code looks under for the window's look
--- (ns.ApplyThemeColor), so the window style is a setting here as well.
+-- (ns.ApplyThemeColor); the two defaults below are that look.
 local _, ns = ...
 local L = ns.L
 
