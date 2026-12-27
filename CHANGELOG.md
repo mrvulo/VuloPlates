@@ -7,7 +7,8 @@ First version: the nameplates of VuloForeverUI as an addon of their own.
 - Health, texts, cast bar, threat colours, debuffs, target and focus effects,
   with every setting they have in VuloForeverUI.
 - Warriors: the Overpower icon above your target's plate as soon as you can use
-  it, that is after the target has dodged.
+  it, that is after the target has dodged. In the other stances it shows pale, as
+  a cue to switch.
 - The settings open from the game menu (Escape), from Options, AddOns, or with
   /vuloplates.
 - Your profiles from VuloForeverUI come along: log in once with both switched on,
