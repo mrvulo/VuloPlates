@@ -1,0 +1,14 @@
+package-as: VuloPlates
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - tools
+  - docs
+  - CLAUDE.md
+  - README.md
+  - "*.zip"
+
+enable-nolib-creation: no

@@ -1,0 +1,10 @@
+.git
+.github
+.claude
+.stignore
+.pkgmeta
+.gitignore
+node_modules
+docs
+tools
+CLAUDE.md

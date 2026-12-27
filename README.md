@@ -1,0 +1,17 @@
+# VuloPlates
+
+Enemy nameplates for **World of Warcraft: Forever**.
+
+- Health with absorbs, name, level and health text in the places you choose
+- Cast bar with icon, time, target and a colour for "can I interrupt this"
+- Threat colours, elite, boss and quest marks, raid markers
+- Your debuffs, enemy buffs and crowd control as icons with time and stacks
+- Glow, border, arrows and scale for your target, focus and the plate under
+  the mouse
+- Profiles per class, and strings to share them
+- German, English, French, Spanish, Portuguese (Brazil), Russian
+
+`/vuloplates` opens the settings.
+
+VuloForeverUI has the same nameplates built in. With both installed,
+VuloForeverUI shows them and VuloPlates does nothing.

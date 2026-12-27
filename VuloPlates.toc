@@ -1,0 +1,88 @@
+## Interface: 16001
+## Title: |cff9b6cffVuloPlates|r
+## Notes: Enemy nameplates with health, cast bar, threat colours, debuffs and target effects
+## Notes-deDE: Namensplaketten für Gegner mit Leben, Zauberleiste, Bedrohungsfarben, Debuffs und Zieleffekten
+## Author: Vulo
+## Category: VuloUI
+## Version: 0.1.0
+## SavedVariables: VuloPlatesDB
+## SavedVariablesPerCharacter: VuloPlatesCharDB
+## OptionalDeps: VuloForeverUI
+## IconTexture: Interface\AddOns\VuloPlates\Media\Icons\modules\nameplates
+
+Shared\Libs\LibStub\LibStub.lua
+Shared\Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Shared\Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Shared\Libs\LibSharedMedia-3.0\LibSharedMedia-3.0.lua
+Shared\Libs\LibDeflate\LibDeflate.lua
+Shared\Core\Namespace.lua
+Own\Boot.lua
+Shared\Core\Theme.lua
+Shared\Core\Locale.lua
+Shared\Locales\deDE.lua
+Shared\Locales\frFR.lua
+Shared\Locales\esES.lua
+Shared\Locales\ruRU.lua
+Shared\Locales\ptBR.lua
+Own\Locales.lua
+Shared\Core\Utils.lua
+Shared\Core\Slash.lua
+Shared\Core\Secret.lua
+Shared\Core\Database\Load.lua
+Shared\Core\Database\Profiles.lua
+Shared\Core\Database\Storage.lua
+Shared\Core\Database\Shipped.lua
+Shared\Core\Modules.lua
+Shared\Core\Events.lua
+Shared\Core\Schedule.lua
+Shared\Core\MediaRegistry.lua
+Shared\Core\Border.lua
+Shared\Core\ForeignProfile.lua
+Shared\UI\Tooltip.lua
+Shared\UI\Widgets\Base.lua
+Shared\UI\Widgets\Skin.lua
+Shared\UI\Widgets\Headers.lua
+Shared\UI\Widgets\Toggle.lua
+Shared\UI\Widgets\Slider.lua
+Shared\UI\Widgets\DropdownPopup.lua
+Shared\UI\Widgets\Dropdown.lua
+Shared\UI\Widgets\Buttons.lua
+Shared\UI\Widgets\Inputs.lua
+Shared\UI\PreviewHeader.lua
+Shared\UI\StringDialog.lua
+Shared\Core\ColorPicker.lua
+Shared\UI\MainFrame\Window.lua
+Shared\UI\MainFrame\Bars.lua
+Shared\UI\MainFrame\Search.lua
+Shared\UI\MainFrame\Create.lua
+Shared\UI\MainFrame\Tabs.lua
+Shared\UI\Sidebar.lua
+Shared\UI\OptionRows.lua
+Shared\UI\OptionsBuilder\Pool.lua
+Shared\UI\OptionsBuilder\Changes.lua
+Shared\UI\OptionsBuilder\Columns.lua
+Shared\UI\OptionsBuilder\Popup.lua
+Shared\UI\OptionsBuilder\Place.lua
+Shared\UI\OptionsBuilder\Card.lua
+Shared\UI\OptionsBuilder\Group.lua
+Shared\UI\OptionsBuilder\Reveal.lua
+Shared\UI\OptionsBuilder\Page.lua
+Own\Host.lua
+Shared\Modules\Nameplates\Nameplates.lua
+Shared\Modules\Nameplates\Suppress.lua
+Shared\Modules\Nameplates\Health.lua
+Shared\Modules\Nameplates\Colors.lua
+Shared\Modules\Nameplates\Kick.lua
+Shared\Modules\Nameplates\CastBar.lua
+Shared\Modules\Nameplates\Target.lua
+Shared\Modules\Nameplates\AuraStyle.lua
+Shared\Modules\Nameplates\Auras.lua
+Shared\Modules\Nameplates\Friendly.lua
+Shared\Modules\Nameplates\Extras.lua
+Shared\Modules\Nameplates\Plate.lua
+Shared\Modules\Nameplates\Preview.lua
+Shared\Modules\Nameplates\Import.lua
+Shared\Modules\Nameplates\Options.lua
+Shared\Modules\Profiles.lua
+Own\Settings.lua
+Own\Init.lua
