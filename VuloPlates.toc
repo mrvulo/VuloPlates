@@ -9,6 +9,7 @@
 ## SavedVariablesPerCharacter: VuloPlatesCharDB
 ## OptionalDeps: VuloForeverUI
 ## IconTexture: Interface\AddOns\VuloPlates\Media\Icons\vuloplates
+## X-Curse-Project-ID: 1909180
 
 Shared\Libs\LibStub\LibStub.lua
 Shared\Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua

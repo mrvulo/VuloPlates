@@ -1,5 +1,7 @@
 # VuloPlates auf CurseForge hochladen
 
+Projekt-ID: 1909180 (steht als `X-Curse-Project-ID` in `VuloPlates.toc`).
+
 ## Projekt anlegen (einmalig)
 
 | Feld | Eintrag |
