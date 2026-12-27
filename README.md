@@ -8,6 +8,7 @@ Enemy nameplates for **World of Warcraft: Forever**.
 - Your debuffs, enemy buffs and crowd control as icons with time and stacks
 - Glow, border, arrows and scale for your target, focus and the plate under
   the mouse
+- Warriors: the Overpower icon above the target once it has dodged
 - Profiles per class, and strings to share them
 - German, English, French, Spanish, Portuguese (Brazil), Russian
 
