@@ -247,6 +247,7 @@ ns:RegisterLocale("deDE", function() return {
     ["In Berserker and Defensive Stance the icon shows pale and without its glow after a dodge: switch to Battle Stance to use it."] = "In Berserker- und Verteidigungshaltung erscheint das Symbol nach einem Ausweichen blass und ohne Leuchten: Wechsle in die Kampfhaltung, um Überwältigen einzusetzen.",
     ["Pip Height"] = "Höhe der Punkte",
     ["Nameplates"] = "Namensplaketten",
+    ["Rounded"] = "Abgerundet",
     ["Border texture"] = "Rahmentextur",
     ["Flat edges"] = "Flache Kanten",
     ["Border offset"] = "Rahmenversatz",

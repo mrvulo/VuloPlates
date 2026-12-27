@@ -247,6 +247,7 @@ ns:RegisterLocale("ruRU", function() return {
     ["In Berserker and Defensive Stance the icon shows pale and without its glow after a dodge: switch to Battle Stance to use it."] = "В стойке берсерка и оборонительной стойке после уклонения значок бледный и без свечения: перейдите в боевую стойку, чтобы применить умение.",
     ["Pip Height"] = "Высота точки",
     ["Nameplates"] = "Индикаторы здоровья",
+    ["Rounded"] = "Скругленный",
     ["Border texture"] = "Текстура рамки",
     ["Flat edges"] = "Плоские края",
     ["Border offset"] = "Смещение рамки",

@@ -247,6 +247,7 @@ ns:RegisterLocale("esES", function() return {
     ["In Berserker and Defensive Stance the icon shows pale and without its glow after a dodge: switch to Battle Stance to use it."] = "En actitud rabiosa y defensiva, el icono aparece pálido y sin resplandor tras una esquiva: cambia a la actitud de batalla para usarlo.",
     ["Pip Height"] = "Altura de los puntos",
     ["Nameplates"] = "Placas de nombre",
+    ["Rounded"] = "Redondeado",
     ["Border texture"] = "Textura del borde",
     ["Flat edges"] = "Bordes planos",
     ["Border offset"] = "Desplazamiento del borde",

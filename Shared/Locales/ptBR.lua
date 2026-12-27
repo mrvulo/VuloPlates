@@ -247,6 +247,7 @@ ns:RegisterLocale("ptBR", function() return {
     ["In Berserker and Defensive Stance the icon shows pale and without its glow after a dodge: switch to Battle Stance to use it."] = "Na postura de berserker e na defensiva, o ícone aparece pálido e sem brilho após uma esquiva: mude para a postura de batalha para usá-lo.",
     ["Pip Height"] = "Altura dos pontos",
     ["Nameplates"] = "Placas de identificação",
+    ["Rounded"] = "Arredondado",
     ["Border texture"] = "Textura da borda",
     ["Flat edges"] = "Bordas retas",
     ["Border offset"] = "Deslocamento da borda",
