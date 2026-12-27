@@ -4,7 +4,7 @@
 ## Notes-deDE: Namensplaketten für Gegner mit Leben, Zauberleiste, Bedrohungsfarben, Debuffs und Zieleffekten
 ## Author: Vulo
 ## Category: VuloUI
-## Version: 0.1.0
+## Version: 0.1.1
 ## SavedVariables: VuloPlatesDB
 ## SavedVariablesPerCharacter: VuloPlatesCharDB
 ## OptionalDeps: VuloForeverUI

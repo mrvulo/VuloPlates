@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Settings: boxes, cards and buttons in the settings window have an even edge
+  all round. At some interface scales one side was missing.
+
 ## 0.1.0
 
 First version: the nameplates of VuloForeverUI as an addon of their own.
