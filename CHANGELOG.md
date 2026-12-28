@@ -4,7 +4,8 @@
 
 - Druids and rogues: the icon of Rip or Eviscerate above your target's plate as
   soon as you have 3 combo points and the energy for it. How many points it takes
-  can be set.
+  can be set. While your Rip is still on the target, its icon stays away until
+  the last 2 seconds.
 
 ## 0.1.1
 
