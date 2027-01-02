@@ -35,6 +35,7 @@ OWN_AT = {
     "Own/ClassicAuras.lua": "Core/Namespace.lua",
     "Own/ClassicWindow.lua": "UI/MainFrame/Tabs.lua",
     "Own/ClassicMenu.lua": "UI/GameMenuButton.lua",
+    "Own/ClassicOverpower.lua": "Modules/Nameplates/Extras.lua",
     "Own/Locales.lua": "Locales/ptBR.lua",
     "Own/Host.lua": "UI/OptionsBuilder/Page.lua",
     "Own/Takeover.lua": "Modules/Profiles.lua",
@@ -72,6 +73,13 @@ CLASSIC = {
     "Modules/Nameplates/Extras.lua": [
         ("local NP = ns.NP\n", "local NP = ns.NP\nlocal C_TooltipInfo = ns.ClassicTooltipInfo or C_TooltipInfo\n"
          "local UnitPower = ns.ClassicPower or UnitPower\n", 1),
+        ("local function windowOn(plate)\n",
+         "local function windowOn(plate)\n"
+         "    if ns.ClassicDodged then return ns.ClassicDodged(plate) end\n", 1),
+        # a rune may allow it in another stance: then the client's yes counts
+        ("or form == BATTLE_STANCE\n",
+         "or form == BATTLE_STANCE\n"
+         "        or (ns.isClassic and C_Spell.IsSpellUsable(overpower) == true)\n", 1),
         ("ranks = { 9896,", "ranks = ns.ClassicSpells and ns.ClassicSpells.rip or { 9896,", 1),
         ("ranks = { 31016,", "ranks = ns.ClassicSpells and ns.ClassicSpells.eviscerate or { 31016,", 1)],
     # the settings window: other art there, and it folds up and changes its size

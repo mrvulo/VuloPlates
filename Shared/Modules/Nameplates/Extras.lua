@@ -423,6 +423,7 @@ local castAt, spreadAt, sweepingUntil, targetAt = -math.huge, -math.huge, 0, -ma
 local battle, battleAt = true, -math.huge
 
 local function windowOn(plate)
+    if ns.ClassicDodged then return ns.ClassicDodged(plate) end
     local now = GetTime()
     return dodger == plate and now < windowEnds and now >= waitUntil
 end
@@ -530,6 +531,7 @@ local function paintAlert()
     local form = GetShapeshiftFormID()
     -- a stance that cannot be read counts as the right one: no cue
     local now = not ns.CanRead(form) or type(form) ~= "number" or form == BATTLE_STANCE
+        or (ns.isClassic and C_Spell.IsSpellUsable(overpower) == true)
     if now and not battle then battleAt = GetTime() end
     battle = now
 

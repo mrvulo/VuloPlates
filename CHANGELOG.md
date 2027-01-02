@@ -4,6 +4,9 @@
 
 Classic Era, Season of Discovery and Burning Crusade Anniversary:
 
+- Warriors: the Overpower icon now also shows, pale, in Defensive and Berserker
+  Stance after your target has dodged. In Season of Discovery the rune Taste for
+  Blood is known too.
 - The settings window can be made larger or smaller at its lower right corner,
   and folded up to a small bar with the button next to the X.
 - The window's metal frame is straight on the right, with no shadow beside it.

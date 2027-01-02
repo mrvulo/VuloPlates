@@ -170,6 +170,40 @@ combo = 1; power("UNIT_POWER_FREQUENT"); is(gains, 1, "a new point")
 combo = 0; power("PLAYER_TARGET_CHANGED"); is(gains, 2, "another enemy has none")
 combo = 1; power("PLAYER_TARGET_CHANGED"); is(gains, 2, "back again is no new point"); is(drawn, 3, "but the points are drawn")
 
+-- Overpower ---------------------------------------------------------------------
+do
+    local entry, buff, class, on = {}, nil, "WARRIOR", true
+    function UnitClassBase() return class end
+    C_CombatLog = { GetCurrentEventInfo = function() return unpack(entry, 1, 15) end, IsCombatLogRestricted = function() return false end }
+    C_UnitAuras.GetPlayerAuraBySpellID = function(id) return id == 426969 and buff or nil end
+    C_Spell.GetSpellName = function(id) return id == 7384 and "Overpower" or "Other" end
+    local function make(isClassic)
+        local t = { isClassic = isClassic, AurasRestricted = function() return false end,
+            NP = { mod = { active = true }, db = function() return { overpowerEnabled = on, overpowerAnyStance = true } end, Extras = { WatchAlert = function() end } } }
+        local first = #frames
+        assert(loadfile(root .. "Own/ClassicOverpower.lua"))("VuloPlates", t)
+        t.NP.Extras.WatchAlert()
+        return t, frames[first + 1]
+    end
+    local t, f = make(true)
+    local function say(...) entry = { now, ... }; f.scripts.OnEvent(f) end
+    local me, mob, other = "guid-player", "guid-mob", "guid-other"
+    local function open(unit) return t.ClassicDodged({ unit = unit or "mob" }) end
+    is(f.events.COMBAT_LOG_EVENT_UNFILTERED, true, "listens"); is(open(), false, "no dodge yet")
+    say("SWING_MISSED", false, me, "", 0, 0, mob, "", 0, 0, "MISS"); is(open(), false, "a miss is no dodge")
+    say("SWING_MISSED", false, other, "", 0, 0, mob, "", 0, 0, "DODGE"); is(open(), false, "a friend's hit was dodged")
+    say("SWING_MISSED", false, me, "", 0, 0, mob, "", 0, 0, "DODGE"); is(open(), true, "my hit was dodged"); is(open("other"), false, "not by this one")
+    now = now + 6; is(open(), false, "over after five seconds")
+    say("SPELL_MISSED", false, me, "", 0, 0, mob, "", 0, 0, 78, "Heroic Strike", 1, "DODGE"); is(open(), true, "an ability was dodged")
+    say("SPELL_CAST_SUCCESS", false, me, "", 0, 0, mob, "", 0, 0, 78, "Other", 1); is(open(), true, "another spell leaves it")
+    say("SPELL_CAST_SUCCESS", false, me, "", 0, 0, mob, "", 0, 0, 11585, "Overpower", 1); is(open(), false, "used up, any rank")
+    buff = {}; is(open("other"), true, "the rune's buff, any enemy"); buff = nil
+    on = false; t.NP.Extras.WatchAlert(); is(next(f.events), nil, "switched off: no listening"); on = true
+    class = "MAGE"; is(make(true).ClassicDodged, nil, "warriors only"); class = "WARRIOR"
+    is(make(false).ClassicDodged, nil, "not on Forever")
+    now = 100
+end
+
 -- quest mobs --------------------------------------------------------------------
 local function ask()
     for _, f in ipairs(frames) do if f.events.QUEST_LOG_UPDATE then f.scripts.OnEvent(f) end end
