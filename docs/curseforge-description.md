@@ -1,6 +1,6 @@
 # VuloPlates
 
-**Enemy nameplates that tell you what matters at a glance.** Made for World of Warcraft: Forever, with a live preview for every setting.
+**Enemy nameplates that tell you what matters at a glance.** For World of Warcraft: Forever, Classic Era, Season of Discovery and Burning Crusade Anniversary, with a live preview for every setting.
 
 ## The bar
 
@@ -32,6 +32,7 @@ Glow, border, highlight, arrows and scale for your target, a letter and colour f
 ## Good to know
 
 - **Settings:** `/vuloplates`, or Escape, or Options, AddOns. Click a part of the preview to jump to its setting.
+- **VuloClassicUI** has nameplates of its own. While they are switched on, VuloPlates stays off.
 - Profiles per class, and strings to share them.
 - Languages: English, German, French, Spanish, Portuguese (Brazil), Russian.
 - **Coming from VuloForeverUI?** The same nameplates are part of it, so you only need one of them. With both installed VuloForeverUI shows the plates and VuloPlates does nothing. To switch, log in once with both turned on, then turn VuloForeverUI off: your nameplate profiles come along.

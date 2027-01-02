@@ -33,9 +33,12 @@ ns.isForever = (_iface >= 16000 and _iface < 20000) and (C_SwingTimer ~= nil)
 
 -- Everything here is written against the retail API surface. Say so once, out
 -- loud, instead of letting a Classic client fail module by module.
-if not ns.isForever then
-    local msg = "|cff9b6cffVuloPlates|r: |cffff5555this addon is for World of Warcraft: Forever"
-        .. " (interface 16001) and does nothing on this client (interface %d).|r"
+-- Classic Era with its seasons, and The Burning Crusade Anniversary.
+ns.isClassic = (_iface >= 11500 and _iface < 12000) or (_iface >= 20500 and _iface < 30000)
+
+if not (ns.isForever or ns.isClassic) then
+    local msg = "|cff9b6cffVuloPlates|r: |cffff5555this addon is for World of Warcraft: Forever,"
+        .. " Classic Era and Burning Crusade Anniversary and does nothing on this client (interface %d).|r"
     C_Timer.After(5, function()
         print(msg:format(_iface))
     end)

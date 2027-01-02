@@ -37,12 +37,12 @@ end
 -- so it decides whether the dispel GROUP exists at all; the engine then matches
 -- the auras to it in C.
 -- ---------------------------------------------------------------------------
-local MAGIC_SPELLS = {
+local MAGIC_SPELLS = ns.ClassicSpells and ns.ClassicSpells.magic or {
     370, 8012,                          -- Purge
     527, 988,                           -- Dispel Magic
 }
-local MAGIC_PET_SPELLS = { 19505, 19731, 19734, 19736 }   -- Devour Magic
-local SHIELD_SPELLS = { 23922, 23923, 23924, 23925 }      -- Shield Slam, a chance to dispel
+local MAGIC_PET_SPELLS = ns.ClassicSpells and ns.ClassicSpells.magicPet or { 19505, 19731, 19734, 19736 }   -- Devour Magic
+local SHIELD_SPELLS = ns.ClassicSpells and ns.ClassicSpells.shield or { 23922, 23923, 23924, 23925 }      -- Shield Slam, a chance to dispel
 -- Soothe Animal is not here: on this client it only shortens the distance a
 -- beast notices you from (SpellEffect, build 71346), it takes nothing off.
 local ENRAGE_SPELLS = { 19801, 1218134 }                  -- Tranquilizing Shot

@@ -5,6 +5,11 @@
 local addonName, ns = ...
 local L = ns.L
 
+-- Beside VuloClassicUI's own nameplates (Classic.lua) nothing of ours shows.
+local function sayBeside()
+    ns:Print(L["VuloClassicUI shows its own nameplates, so VuloPlates stays off. To use VuloPlates, switch the nameplates off there and reload."])
+end
+
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
 frame:RegisterEvent("PLAYER_LOGIN")
@@ -22,6 +27,13 @@ frame:SetScript("OnEvent", function(_, event, name)
         if ns.Resting() then
             if event == "PLAYER_LOGIN" then ns.Takeover.HandOver() end
             ns.Takeover.Capture()       -- at logout again: what was changed since
+        elseif ns.besideClassicUI and event == "PLAYER_LOGIN" then
+            -- said once per character, or a fresh install looks broken
+            if type(VuloPlatesCharDB) ~= "table" then VuloPlatesCharDB = {} end
+            if not VuloPlatesCharDB.besideSaid then
+                VuloPlatesCharDB.besideSaid = true
+                sayBeside()
+            end
         end
     elseif event == "PLAYER_LOGOUT" then
         return                          -- Storage.lua saves on its own
@@ -50,6 +62,8 @@ SlashCmdList.VULOPLATES = function()
         else
             ns:Print(L["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and take them over under Settings."])
         end
+    elseif ns.besideClassicUI then
+        sayBeside()
     elseif not ns.disabled then
         ns.UI:ToggleMainFrame()
     end

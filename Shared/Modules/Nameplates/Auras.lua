@@ -94,7 +94,7 @@ local probe
 
 local function canBuild()
     if available == nil then
-        local ok, c = pcall(CreateFrame, "AuraContainer", nil, UIParent,
+        local ok, c = pcall(ns.NewAuraContainer or CreateFrame, "AuraContainer", nil, UIParent,
             "CustomAuraContainerTemplate")
         available = (ok and c) and true or false
         if c then c:Hide(); probe = c end   -- kept, not leaked onto UIParent
@@ -116,7 +116,7 @@ local function sizeFor(kind)
 end
 
 local function newContainer(holder, kind)
-    local ok, c = pcall(CreateFrame, "AuraContainer", nil, holder, "CustomAuraContainerTemplate")
+    local ok, c = pcall(ns.NewAuraContainer or CreateFrame, "AuraContainer", nil, holder, "CustomAuraContainerTemplate")
     if not ok or not c then return nil end
     local db = NP.db()
     local a = db.auras[kind]

@@ -340,7 +340,7 @@ local CLASSIFICATION_ATLAS = {
     elite     = "nameplates-icon-elite-gold",
     worldboss = "nameplates-icon-elite-gold",
     rareelite = "nameplates-icon-elite-silver",
-    rare      = "UI-HUD-UnitFrame-Target-PortraitOn-Boss-Rare-Star",
+    rare      = ns.isClassic and "nameplates-icon-elite-silver" or "UI-HUD-UnitFrame-Target-PortraitOn-Boss-Rare-Star",
 }
 
 function Plate:UpdateRaidMarker()

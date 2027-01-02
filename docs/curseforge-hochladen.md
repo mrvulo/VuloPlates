@@ -21,7 +21,7 @@ Projekt-ID: 1909180 (steht als `X-Curse-Project-ID` in `VuloPlates.toc`).
 | Datei | `VuloPlates-0.1.0.zip` |
 | Anzeigename | VuloPlates 0.1.0 |
 | Art | Beta, bis alles im Spiel bestätigt ist, danach Release |
-| Spielversion | World of Warcraft: Forever, 1.60.1 |
+| Spielversion | World of Warcraft: Forever 1.60.1, Classic Era 1.15.9, Burning Crusade Anniversary 2.5.6 (beim automatischen Hochladen aus der Zeile `## Interface`) |
 | Änderungsliste | der Abschnitt `0.1.0` aus `CHANGELOG.md`, als Markdown |
 | Abhängigkeiten | keine |
 

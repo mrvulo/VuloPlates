@@ -1,6 +1,7 @@
 # VuloPlates
 
-Enemy nameplates for **World of Warcraft: Forever**.
+Enemy nameplates for **World of Warcraft: Forever**, **Classic Era** (Season of
+Discovery included) and **Burning Crusade Anniversary**.
 
 - Health with absorbs, name, level and health text in the places you choose
 - Cast bar with icon, time, target and a colour for "can I interrupt this"
@@ -20,4 +21,5 @@ VuloForeverUI off. Your nameplate profiles are there. A profile string from
 VuloForeverUI can be imported at any time.
 
 VuloForeverUI has the same nameplates built in. With both installed,
-VuloForeverUI shows them and VuloPlates does nothing.
+VuloForeverUI shows them and VuloPlates does nothing. On the Classic versions the
+same goes for VuloClassicUI while its own nameplates are switched on.

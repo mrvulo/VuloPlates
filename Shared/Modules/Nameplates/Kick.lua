@@ -22,7 +22,7 @@ NP.Kick = Kick
 -- `/vfsecrets np` prints each id with the name this client gives it -- Forever
 -- renumbers some spells (the GCD spell is 29515 here, not 61304), so an id that
 -- resolves to nothing is a wrong id, not a missing spell.
-local PLAYER_SPELLS = {
+local PLAYER_SPELLS = ns.ClassicSpells and ns.ClassicSpells.kick or {
     1769, 1768, 1767, 1766,                          -- Kick
     1672, 1671, 72,                                  -- Shield Bash
     6554, 6552,                                      -- Pummel

@@ -3,7 +3,7 @@
 import os, re, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {"tools", "docs", ".git", ".github", ".claude"}
+SKIP_DIRS = {"tools", "tests", "docs", ".git", ".github", ".claude"}
 SKIP = {"CLAUDE.md", "README.md", ".pkgmeta", ".stignore", ".gitignore"}
 version = re.search(r"^## Version: (.+)$", open(f"{ROOT}/VuloPlates.toc", encoding="utf8").read(), re.M)[1].strip()
 out = os.path.join(os.path.dirname(ROOT), "_release", f"VuloPlates-{version}.zip")

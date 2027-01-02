@@ -31,6 +31,8 @@ EXCLUDE = re.compile(
 # our own files: name -> the copied file it is loaded after (None = last)
 OWN_AT = {
     "Own/Boot.lua": "Core/Namespace.lua",
+    "Own/Classic.lua": "Core/Namespace.lua",
+    "Own/ClassicAuras.lua": "Core/Namespace.lua",
     "Own/Locales.lua": "Locales/ptBR.lua",
     "Own/Host.lua": "UI/OptionsBuilder/Page.lua",
     "Own/Takeover.lua": "Modules/Profiles.lua",
@@ -42,7 +44,51 @@ OWN_ART = {"Media/Icons/vuloplates.tga"}
 # the nameplates come first: the window opens on the first module there is
 FIRST = re.compile(r"^Modules/Nameplates/")
 
+# VuloForeverUI is for one client; this addon also runs on Classic Era and The
+# Burning Crusade Anniversary. What those need is in Own/Classic*.lua, and these
+# are the only places of the copies that know of it. Every one falls through to
+# the original line on Forever, where ns.isClassic is false and no ns.Classic*
+# exists. file -> (original, copy, how often it is there); any other count stops
+# the sync, so a change over there cannot drop one in silence.
+CLASSIC = {
+    "Core/Namespace.lua": [
+        ("if not ns.isForever then\n",
+         "-- Classic Era with its seasons, and The Burning Crusade Anniversary.\n"
+         "ns.isClassic = (_iface >= 11500 and _iface < 12000) or (_iface >= 20500 and _iface < 30000)\n\n"
+         "if not (ns.isForever or ns.isClassic) then\n", 1),
+        ("this addon is for World of Warcraft: Forever\"\n        .. \" (interface 16001) and does",
+         "this addon is for World of Warcraft: Forever,\"\n        .. \" Classic Era and Burning Crusade Anniversary and does", 1),
+    ],
+    "Modules/Nameplates/Kick.lua": [
+        ("local PLAYER_SPELLS = {", "local PLAYER_SPELLS = ns.ClassicSpells and ns.ClassicSpells.kick or {", 1)],
+    "Modules/Nameplates/AuraStyle.lua": [
+        ("local MAGIC_SPELLS = {", "local MAGIC_SPELLS = ns.ClassicSpells and ns.ClassicSpells.magic or {", 1),
+        ("local MAGIC_PET_SPELLS = {", "local MAGIC_PET_SPELLS = ns.ClassicSpells and ns.ClassicSpells.magicPet or {", 1),
+        ("local SHIELD_SPELLS = {", "local SHIELD_SPELLS = ns.ClassicSpells and ns.ClassicSpells.shield or {", 1)],
+    "Modules/Nameplates/Auras.lua": [
+        ("pcall(CreateFrame, \"AuraContainer\"", "pcall(ns.NewAuraContainer or CreateFrame, \"AuraContainer\"", 2)],
+    "Modules/Nameplates/Extras.lua": [
+        ("local NP = ns.NP\n", "local NP = ns.NP\nlocal C_TooltipInfo = ns.ClassicTooltipInfo or C_TooltipInfo\n"
+         "local UnitPower = ns.ClassicPower or UnitPower\n", 1),
+        ("ranks = { 9896,", "ranks = ns.ClassicSpells and ns.ClassicSpells.rip or { 9896,", 1),
+        ("ranks = { 31016,", "ranks = ns.ClassicSpells and ns.ClassicSpells.eviscerate or { 31016,", 1)],
+    # a player has one name there, and a creature's would be cut at its first word
+    "Modules/Nameplates/CastBar.lua": [
+        ("    if not ns.CanRead(name) then return name end\n",
+         "    if ns.isClassic or not ns.CanRead(name) then return name end\n", 1)],
+    "Modules/Nameplates/Plate.lua": [
+        ("    rare      = \"", "    rare      = ns.isClassic and \"nameplates-icon-elite-silver\" or \"", 1)],
+}
+
 read = lambda p: open(p, encoding="utf8").read()
+
+
+def classic(f, text):
+    for old, new, n in CLASSIC.get(f, ()):
+        if text.count(old) != n:
+            sys.exit(f"{f}: {n} x {old!r} expected, {text.count(old)} found -- see CLASSIC")
+        text = text.replace(old, new)
+    return text
 
 
 def rename(s):
@@ -87,7 +133,7 @@ def build():
             continue
         if f == "Core/Database/Shipped.lua":
             text = shipped(text)
-        text = rename(text)
+        text = classic(f, rename(text))
         used.update(STRING.findall(text))
         out["Shared/" + f] = NOTE + text
     for f in sorted(os.listdir(f"{ROOT}/Own")):
@@ -114,6 +160,9 @@ def build():
         order.append("Shared/" + f)
         order += [o for o, after in OWN_AT.items() if after == f]
     order += [o for o, after in OWN_AT.items() if after is None]
+    gone = [f for f in CLASSIC if f not in files]
+    if gone:
+        sys.exit("CLASSIC names files that are not copied: " + ", ".join(gone))
     missing = [o for o in OWN_AT if o not in order]
     if missing:
         sys.exit("no place in the load list for " + ", ".join(missing))

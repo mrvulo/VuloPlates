@@ -477,7 +477,7 @@ end
 -- "Vulo Hunt" -> "Vulo": a Forever name is "main second" in one string, and
 -- this is the main one. Only a name the client lets us read can be cut.
 local function firstName(name)
-    if not ns.CanRead(name) then return name end
+    if ns.isClassic or not ns.CanRead(name) then return name end
     return name:match("^[^%s%-]+") or name
 end
 

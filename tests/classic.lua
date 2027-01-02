@@ -1,0 +1,195 @@
+-- lua5.1 tests/classic.lua -- what Own/Classic.lua and Own/ClassicAuras.lua
+-- decide, without the game: which auras a row shows, where its icons stand,
+-- which enemies are quest mobs, and that none of it exists on Forever.
+local root = (arg and arg[0] or ""):match("^(.*)tests/") or "./"
+local failed, count = 0, 0
+local function is(got, want, what)
+    count = count + 1
+    if got ~= want then failed = failed + 1; print(("FAIL %s: got %s, want %s"):format(what, tostring(got), tostring(want))) end
+end
+
+-- a small client -------------------------------------------------------------
+local now, auras, combo, inGroup = 100, {}, 0, false
+local tip, objectives = {}, {}
+local frames = {}
+local function widget()
+    local w = { shown = true, events = {}, scripts = {} }
+    function w:Show() self.shown = true end
+    function w:Hide() self.shown = false end
+    function w:SetScript(k, f) self.scripts[k] = f end
+    function w:RegisterEvent(e) self.events[e] = true end
+    function w:RegisterUnitEvent(e, u) self.events[e] = u end
+    function w:UnregisterAllEvents() self.events = {} end
+    function w:SetSize(a, b) self.w, self.h = a, b end
+    function w:ClearAllPoints() self.point = nil end
+    function w:SetPoint(...) self.point = { ... } end
+    function w:SetText(t) self.text = tostring(t) end
+    function w:SetFormattedText(f, ...) self.text = f:format(...) end
+    function w:SetTexture(t) self.texture = t end
+    function w:SetCooldown(s, d) self.start, self.duration = s, d end
+    function w:Clear() self.start = nil end
+    function w:SetOwner() end
+    function w:SetUnit() end
+    function w:NumLines() return #tip + 1 end
+    frames[#frames + 1] = w
+    return w
+end
+UIParent = widget()
+function CreateFrame() return widget() end
+function Mixin(o, m) for k, v in pairs(m) do o[k] = v end; return o end
+function wipe(t) for k in pairs(t) do t[k] = nil end; return t end
+function GetTime() return now end
+local plain = xpcall        -- the client's hands the arguments on, Lua 5.1's own does not
+function xpcall(f, h, ...) local a, n = { ... }, select("#", ...); return plain(function() return f(unpack(a, 1, n)) end, h) end
+function geterrorhandler() return function(e) failed = failed + 1; print("FAIL error: " .. tostring(e)) end end
+Enum = { PowerType = { ComboPoints = 4, Mana = 0 }, TooltipDataLineType = { QuestObjective = 8 } }
+C_AddOns = { IsAddOnLoaded = function(n) return n == "VuloClassicUI" and VuloClassicUI ~= nil end }
+C_Spell = { IsSpellCrowdControl = function(id) return id == 7000 end, IsSpellImportant = function(id) return id == 7001 end }
+C_UnitAuras = { GetUnitAuras = function(_, query)
+    local out = {}
+    for _, a in ipairs(auras) do
+        if (query:find("HARMFUL") ~= nil) == a.isHarmful and (not query:find("PLAYER") or a.sourceUnit == "player") then out[#out + 1] = a end
+    end
+    return out
+end }
+C_QuestLog = { GetQuestObjectives = function() return objectives end }
+QUEST_MONSTERS_KILLED = "%s slain: %d/%d"
+function GetNumQuestLogEntries() return 2 end
+function GetQuestLogTitle(i) return "t", 1, nil, i == 1, false, nil, nil, i == 2 and 55 or 0 end
+function UnitGUID(u) return "guid-" .. u end
+local later = {}
+C_Timer = { After = function(_, f) later[#later + 1] = f end }
+function GetComboPoints() return combo end
+function UnitPower() return 77 end
+function UnitName(u) return ({ player = "Vulo", mob = "Kobold Worker", party1 = "Anna" })[u] end
+function UnitExists(u) return u == "party1" end
+function UnitIsUnit(a, b) return a == b end
+function IsInGroup() return inGroup end
+function IsInRaid() return false end
+function GetNumGroupMembers() return 2 end
+setmetatable(_G, { __index = function(_, k)
+    local i = type(k) == "string" and k:match("^VuloPlatesScanTooltipTextLeft(%d+)$")
+    if i then return { GetText = function() return tip[tonumber(i) - 1] end } end
+end })
+
+local function load(isClassic)
+    local ns = { isClassic = isClassic, Num = function(v, d) return type(v) == "number" and v or d end, AurasRestricted = function() return false end,
+        AddTicker = function(_, _, fn) return { fn = fn } end, CancelTicker = function() end,
+        AuraDurationWords = function(s) return "%d", math.ceil(s) end }
+    for _, f in ipairs({ "Classic", "ClassicAuras" }) do assert(loadfile(root .. "Own/" .. f .. ".lua"))("VuloPlates", ns) end
+    return ns
+end
+
+-- Forever: nothing may exist -------------------------------------------------
+do
+    local ns, n = load(false), 0
+    for k in pairs(ns) do if k:lower():find("classic") and k ~= "isClassic" or k == "NewAuraContainer" then n = n + 1 end end
+    is(n, 0, "names defined on Forever")
+    is(ns.disabled, nil, "not switched off on Forever")
+end
+
+-- beside VuloClassicUI --------------------------------------------------------
+VuloClassicUI = { IsModuleEnabled = function() return true end }
+is(load(true).disabled, true, "off beside VuloClassicUI's plates")
+VuloClassicUI = { IsModuleEnabled = function() return false end }
+is(load(true).disabled, nil, "on when those are switched off")
+VuloClassicUI = nil
+
+local ns = load(true)
+
+-- rows -------------------------------------------------------------------------
+local function aura(id, spell, t)
+    local a = { auraInstanceID = id, spellId = spell, isHarmful = true, sourceUnit = "player", icon = spell, duration = 10, expirationTime = 110, applications = 1 }
+    for k, v in pairs(t or {}) do a[k] = v end
+    return a
+end
+local function row(filter, max, only, corner, perLine)
+    local r = ns.NewAuraContainer("AuraContainer", nil, UIParent, "x")
+    r:AddAuraGroup("main", filter, { maxFrameCount = max, candidateFilters = only or {},
+        layout = { elementWidth = 20, elementHeight = 20, elementSpacing = 2, lineSpacing = 2 },
+        initializeFrame = function(b) b:SetIcon(widget()); b:SetDurationCooldown(widget()); b:SetApplicationCount(widget()); b:SetDurationText(widget()) end })
+    r:SetFlowLayoutAnchorPoint(corner or "BOTTOMLEFT")
+    r:SetFlowLayoutMaximumLineSize((perLine or max) * 22)
+    r:SetUnit("mob")
+    return r
+end
+local function shown(r)
+    local out = {}
+    for _, b in ipairs(r.buttons) do if b.shown then out[#out + 1] = b.icon.texture end end
+    return table.concat(out, ",")
+end
+local function frame() for _, f in ipairs(frames) do if f.shown and f.scripts.OnUpdate then f.scripts.OnUpdate(f, 0.1) end end end
+
+local OWN = "HARMFUL|INCLUDE_NAME_PLATE_ONLY|PLAYER|!CROWD_CONTROL"
+auras = { aura(3, 300, { sourceUnit = "party1" }), aura(2, 200, { applications = 5 }), aura(1, 118), aura(4, 7000) }
+is(shown(row(OWN, 5)), "200", "own debuffs, no crowd control")
+is(shown(row("HARMFUL|INCLUDE_NAME_PLATE_ONLY|!CROWD_CONTROL", 5)), "200,300", "everybody's, mine first")
+is(shown(row("HARMFUL|INCLUDE_NAME_PLATE_ONLY|CROWD_CONTROL", 2)), "118,7000", "crowd control: our list and the client's mark")
+is(shown(row(OWN, 0)), "", "a row of none")
+is(shown(row(OWN, 5, { nameplateShowPersonal = true })), "", "only marked for plates")
+local r = row(OWN, 5)
+is(r.buttons[1].count.text, "5", "stacks"); is(r.buttons[1].time.text, "10", "time"); is(r.buttons[1].cooldown.start, 100, "swipe")
+
+auras = { aura(1, 1, { isHarmful = false, dispelName = "Magic" }), aura(2, 7001, { isHarmful = false }), aura(3, 3, { isHarmful = false, dispelName = "", sourceUnit = "mob" }), aura(4, 4, { isHarmful = false, isStealable = true, dispelName = "Magic" }) }
+is(shown(row("HELPFUL|INCLUDE_NAME_PLATE_ONLY|IMPORTANT", 4)), "7001,4", "important buffs")
+is(shown(row("HELPFUL|INCLUDE_NAME_PLATE_ONLY|DISPELLABLE", 4, { includeDispelTypes = { Magic = true } })), "1,4", "magic to take off")
+is(shown(row("HELPFUL|INCLUDE_NAME_PLATE_ONLY|RAID_PLAYER_DISPELLABLE", 4, { excludeDispelTypes = { Magic = true } })), "3", "enrage")
+
+auras = { aura(1, 11), aura(2, 12), aura(3, 13) }
+r = row(OWN, 3, nil, "BOTTOMRIGHT")
+is(r.w, 64, "row width"); is(r.h, 20, "row height"); is(r.buttons[3].point[4], -44, "grows left")
+r = row(OWN, 3, nil, "TOPLEFT", 1)
+is(r.w, 20, "column width"); is(r.h, 64, "column height"); is(r.buttons[3].point[5], -44, "grows down")
+
+-- changes: only those that concern the row, drawn once a frame
+r = row(OWN, 3)
+auras = { aura(2, 12) }
+r.scripts.OnEvent(r, "UNIT_AURA", "mob", { removedAuraInstanceIDs = { 99 } }); frame()
+is(shown(r), "11,12,13", "a stranger's aura ended")
+r.scripts.OnEvent(r, "UNIT_AURA", "mob", { removedAuraInstanceIDs = { 1, 3 } }); frame()
+is(shown(r), "12", "ours ended")
+auras = { aura(2, 12), aura(5, 15) }
+r.scripts.OnEvent(r, "UNIT_AURA", "mob", { addedAuras = { aura(9, 19, { sourceUnit = "party1" }) } }); frame()
+is(shown(r), "12", "a friend's debuff redraws nothing of ours")
+r.scripts.OnEvent(r, "UNIT_AURA", "mob", { addedAuras = { auras[2] } }); frame()
+is(shown(r), "12,15", "a new one")
+r:SetUnit("none")
+is(shown(r), "", "off the unit"); is(next(r.events), nil, "no events without a unit")
+
+-- combo points -----------------------------------------------------------------
+combo = 3
+is(ns.ClassicPower("player", 4), 3, "combo points"); is(ns.ClassicPower("player", 0), 77, "other power")
+
+local gains, drawn = 0, 0
+local looks = 0
+ns.NP = { mod = { active = true }, Extras = { UpdateCombos = function() drawn = drawn + 1 end,
+    OnComboPoint = function() gains = gains + 1 end, OnTooltipData = function() looks = looks + 1 end } }
+local function power(event) for _, f in ipairs(frames) do if f.events[event] then f.scripts.OnEvent(f, event) end end end
+combo = 0; power("PLAYER_TARGET_CHANGED"); gains, drawn = 0, 0
+combo = 1; power("UNIT_POWER_FREQUENT"); is(gains, 1, "a new point")
+combo = 0; power("PLAYER_TARGET_CHANGED"); is(gains, 2, "another enemy has none")
+combo = 1; power("PLAYER_TARGET_CHANGED"); is(gains, 2, "back again is no new point"); is(drawn, 3, "but the points are drawn")
+
+-- quest mobs --------------------------------------------------------------------
+local function ask()
+    for _, f in ipairs(frames) do if f.events.QUEST_LOG_UPDATE then f.scripts.OnEvent(f) end end
+    local l = ns.ClassicTooltipInfo.GetUnit("mob").lines[1]
+    return l and l.numFulfilled .. "/" .. l.numRequired
+end
+is(ask(), nil, "no quest")
+is(#later, 1, "a second look"); later[1](); is(looks, 1, "taken")
+ns.ClassicTooltipInfo.GetUnit("mob"); is(#later, 1, "only one per enemy")
+objectives = { { type = "monster", text = "Kobold Worker slain: 3/8", finished = false } }
+is(ask(), "3/8", "from the quest log")
+objectives[1].text = "Kobold Worker Boss slain: 3/8"; is(ask(), nil, "another enemy with a longer name")
+objectives[1].text, objectives[1].finished = "Kobold Worker slain: 8/8", true; is(ask(), nil, "finished")
+QUEST_MONSTERS_KILLED = "%1$s getötet: %2$d/%3$d"
+objectives = { { type = "monster", text = "Kobold Worker getötet: 1/2", finished = false } }
+is(ask(), "1/2", "another language")
+objectives = {}
+tip = { "Level 5", "Candles", " - Large Candle: 2/8" }; is(ask(), "2/8", "from the tooltip")
+inGroup = true
+tip = { "Candles", "Anna", " - Large Candle: 2/8", "Vulo", " - Large Candle: 8/8" }; is(ask(), nil, "only the other one still needs it")
+
+print(failed == 0 and ("RESULT: OK (%d checks)"):format(count) or ("RESULT: FAIL (%d of %d)"):format(failed, count))
+os.exit(failed == 0 and 0 or 1)

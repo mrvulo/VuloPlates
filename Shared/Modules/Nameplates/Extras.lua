@@ -24,6 +24,8 @@
 -- that could not be read is tried once per fight and again after it.
 local _, ns = ...
 local NP = ns.NP
+local C_TooltipInfo = ns.ClassicTooltipInfo or C_TooltipInfo
+local UnitPower = ns.ClassicPower or UnitPower
 
 local Extras = {}
 NP.Extras = Extras
@@ -362,9 +364,9 @@ local OVERPOWER = { key = "overpower", icon = 7384, ranks = { 11585, 11584, 7887
 local ALERTS = {
     WARRIOR = OVERPOWER,
     DRUID = { key = "finisher", icon = 1079, lasts = 12,        -- Rip
-        ranks = { 9896, 9894, 9752, 9493, 9492, 1079 } },
+        ranks = ns.ClassicSpells and ns.ClassicSpells.rip or { 9896, 9894, 9752, 9493, 9492, 1079 } },
     ROGUE = { key = "finisher", icon = 2098,        -- Eviscerate
-        ranks = { 31016, 11300, 11299, 8624, 8623, 6762, 6761, 6760, 2098 } },
+        ranks = ns.ClassicSpells and ns.ClassicSpells.eviscerate or { 31016, 11300, 11299, 8624, 8623, 6762, 6761, 6760, 2098 } },
 }
 
 local overpower, finisher           -- the rank this character has, or nil; never both

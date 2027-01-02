@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- VuloPlates now also runs on Classic Era, Season of Discovery and Burning
+  Crusade Anniversary, with the same nameplates and settings as on Forever.
+  Nothing changes on Forever.
+- Beside VuloClassicUI with its own nameplates switched on, VuloPlates stays off.
+  Switch them off there and reload to use VuloPlates.
+
 ## 0.2.0
 
 - Druids and rogues: the icon of Rip or Eviscerate above your target's plate as
