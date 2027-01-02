@@ -83,7 +83,7 @@ local function takeoverSection()
 end
 
 local function general()
-    return {
+    local page = {
         takeoverSection(),
         { type = "section", title = L["General"], items = {
             { type = "dropdown", label = L["Font"], width = 220, noOverride = true,
@@ -105,6 +105,9 @@ local function general()
         } },
         { type = "desc", text = L["|cffaaaaaaVuloForeverUI has the same nameplates built in. With both installed it takes over and VuloPlates does nothing.|r"] },
     }
+    -- VuloForeverUI is for Forever alone: on the Classic versions nothing of it
+    if ns.isClassic then return { page[2] } end
+    return page
 end
 
 function mod:GetOptions(tabId)

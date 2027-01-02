@@ -4,7 +4,7 @@
 ## Notes-deDE: Namensplaketten für Gegner mit Leben, Zauberleiste, Bedrohungsfarben, Debuffs und Zieleffekten
 ## Author: Vulo
 ## Category: VuloUI
-## Version: 0.3.0
+## Version: 0.3.1
 ## SavedVariables: VuloPlatesDB
 ## SavedVariablesPerCharacter: VuloPlatesCharDB
 ## OptionalDeps: VuloForeverUI, VuloClassicUI
@@ -59,6 +59,7 @@ Shared\UI\MainFrame\Bars.lua
 Shared\UI\MainFrame\Search.lua
 Shared\UI\MainFrame\Create.lua
 Shared\UI\MainFrame\Tabs.lua
+Own\ClassicWindow.lua
 Shared\UI\Sidebar.lua
 Shared\UI\OptionRows.lua
 Shared\UI\OptionsBuilder\Pool.lua
@@ -72,6 +73,7 @@ Shared\UI\OptionsBuilder\Reveal.lua
 Shared\UI\OptionsBuilder\Page.lua
 Own\Host.lua
 Shared\UI\GameMenuButton.lua
+Own\ClassicMenu.lua
 Shared\UI\GameOptions.lua
 Shared\Modules\Nameplates\Nameplates.lua
 Shared\Modules\Nameplates\Suppress.lua

@@ -2,6 +2,10 @@
 local _, ns = ...
 
 ns:RegisterLocale("deDE", function() return {
+    ["UI Language"] = "Sprache",
+    ["Minimize"] = "Minimieren",
+    ["Open the window again"] = "Fenster wieder öffnen",
+    ["Drag to change the size. Right-click: the usual size."] = "Ziehen ändert die Größe. Rechtsklick: übliche Größe.",
     ["VuloClassicUI shows its own nameplates, so VuloPlates stays off. To use VuloPlates, switch the nameplates off there and reload."] = "VuloClassicUI zeigt eigene Namensplaketten, deshalb bleibt VuloPlates aus. Für VuloPlates die Namensplaketten dort ausschalten und neu laden.",
     ["VuloForeverUI is active with its nameplates switched off, and VuloPlates stays off beside it. Switch them on there: /vfui nameplates"] = "VuloForeverUI ist aktiv, seine Namensplaketten sind aber ausgeschaltet, und VuloPlates bleibt daneben still. Dort einschalten: /vfui nameplates",
     ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and take them over under Settings."] = "Deine Plaketten-Profile sind für VuloPlates hinterlegt: Schalte VuloForeverUI aus und übernimm sie unter „Einstellungen“.",
@@ -22,6 +26,9 @@ ns:RegisterLocale("deDE", function() return {
 } end)
 
 ns:RegisterLocale("frFR", function() return {
+    ["Minimize"] = "Réduire",
+    ["Open the window again"] = "Rouvrir la fenêtre",
+    ["Drag to change the size. Right-click: the usual size."] = "Glisser pour changer la taille. Clic droit : taille habituelle.",
     ["VuloClassicUI shows its own nameplates, so VuloPlates stays off. To use VuloPlates, switch the nameplates off there and reload."] = "VuloClassicUI affiche ses propres barres d'info, VuloPlates reste donc inactif. Pour utiliser VuloPlates, désactivez-les là-bas et rechargez.",
     ["VuloForeverUI is active with its nameplates switched off, and VuloPlates stays off beside it. Switch them on there: /vfui nameplates"] = "VuloForeverUI est actif mais ses barres d'info sont désactivées, et VuloPlates reste inactif à côté. À activer là-bas : /vfui nameplates",
     ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and take them over under Settings."] = "Vos profils de barres d'info sont gardés pour VuloPlates : désactivez VuloForeverUI et reprenez-les dans Réglages.",
@@ -42,6 +49,9 @@ ns:RegisterLocale("frFR", function() return {
 } end)
 
 ns:RegisterLocale("esES", function() return {
+    ["Minimize"] = "Minimizar",
+    ["Open the window again"] = "Abrir de nuevo la ventana",
+    ["Drag to change the size. Right-click: the usual size."] = "Arrastra para cambiar el tamaño. Clic derecho: tamaño habitual.",
     ["VuloClassicUI shows its own nameplates, so VuloPlates stays off. To use VuloPlates, switch the nameplates off there and reload."] = "VuloClassicUI muestra sus propias placas de nombre, así que VuloPlates no hace nada. Para usar VuloPlates, desactívalas allí y recarga.",
     ["VuloForeverUI is active with its nameplates switched off, and VuloPlates stays off beside it. Switch them on there: /vfui nameplates"] = "VuloForeverUI está activo con sus placas de nombre desactivadas, y VuloPlates no hace nada a su lado. Actívalas allí: /vfui nameplates",
     ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and take them over under Settings."] = "Tus perfiles de placas de nombre están guardados para VuloPlates: desactiva VuloForeverUI y tómalos en Ajustes.",
@@ -62,6 +72,9 @@ ns:RegisterLocale("esES", function() return {
 } end)
 
 ns:RegisterLocale("ptBR", function() return {
+    ["Minimize"] = "Minimizar",
+    ["Open the window again"] = "Abrir a janela de novo",
+    ["Drag to change the size. Right-click: the usual size."] = "Arraste para mudar o tamanho. Clique direito: tamanho normal.",
     ["VuloClassicUI shows its own nameplates, so VuloPlates stays off. To use VuloPlates, switch the nameplates off there and reload."] = "O VuloClassicUI mostra suas próprias placas de identificação, por isso o VuloPlates fica parado. Para usar o VuloPlates, desligue-as lá e recarregue.",
     ["VuloForeverUI is active with its nameplates switched off, and VuloPlates stays off beside it. Switch them on there: /vfui nameplates"] = "O VuloForeverUI está ativo com as placas de identificação desligadas, e o VuloPlates fica parado ao lado dele. Ligue-as lá: /vfui nameplates",
     ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and take them over under Settings."] = "Seus perfis de placas de identificação estão guardados para o VuloPlates: desative o VuloForeverUI e traga-os em Configurações.",
@@ -82,6 +95,9 @@ ns:RegisterLocale("ptBR", function() return {
 } end)
 
 ns:RegisterLocale("ruRU", function() return {
+    ["Minimize"] = "Свернуть",
+    ["Open the window again"] = "Открыть окно снова",
+    ["Drag to change the size. Right-click: the usual size."] = "Перетащите, чтобы изменить размер. Правый щелчок: обычный размер.",
     ["VuloClassicUI shows its own nameplates, so VuloPlates stays off. To use VuloPlates, switch the nameplates off there and reload."] = "VuloClassicUI показывает свои индикаторы здоровья, поэтому VuloPlates не работает. Чтобы использовать VuloPlates, выключите их там и перезагрузите интерфейс.",
     ["VuloForeverUI is active with its nameplates switched off, and VuloPlates stays off beside it. Switch them on there: /vfui nameplates"] = "VuloForeverUI активен, но его индикаторы здоровья выключены, и VuloPlates рядом с ним не работает. Включить там: /vfui nameplates",
     ["Your nameplate profiles are kept for VuloPlates: switch VuloForeverUI off and take them over under Settings."] = "Ваши профили индикаторов сохранены для VuloPlates: выключите VuloForeverUI и перенесите их в «Настройках».",

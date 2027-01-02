@@ -7,7 +7,6 @@ ns:RegisterLocale("deDE", function() return {
     ["Open Edit Mode"] = "Edit Mode öffnen",
     ["Reload now"] = "Jetzt neu laden",
     ["Later"] = "Später",
-    ["UI Language"] = "Sprache der Oberfläche",
     ["'Auto' follows your game client. Everything else overrides it for this addon only.\n\n|cffaaaaaaTakes full effect after a /reload.|r"] = "'Auto' folgt deinem Spielclient. Alles andere überschreibt ihn nur für dieses Addon.\n\n|cffaaaaaaWirkt vollständig erst nach einem /reload.|r",
     ["Enemy nameplates with health, cast bar, threat colours and target effects."] = "Feindliche Namensplaketten mit Leben, Zauberleiste, Bedrohungsfarben und Zieleffekten.",
     ["Interrupted"] = "Unterbrochen",

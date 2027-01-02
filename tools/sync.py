@@ -33,6 +33,8 @@ OWN_AT = {
     "Own/Boot.lua": "Core/Namespace.lua",
     "Own/Classic.lua": "Core/Namespace.lua",
     "Own/ClassicAuras.lua": "Core/Namespace.lua",
+    "Own/ClassicWindow.lua": "UI/MainFrame/Tabs.lua",
+    "Own/ClassicMenu.lua": "UI/GameMenuButton.lua",
     "Own/Locales.lua": "Locales/ptBR.lua",
     "Own/Host.lua": "UI/OptionsBuilder/Page.lua",
     "Own/Takeover.lua": "Modules/Profiles.lua",
@@ -72,6 +74,25 @@ CLASSIC = {
          "local UnitPower = ns.ClassicPower or UnitPower\n", 1),
         ("ranks = { 9896,", "ranks = ns.ClassicSpells and ns.ClassicSpells.rip or { 9896,", 1),
         ("ranks = { 31016,", "ranks = ns.ClassicSpells and ns.ClassicSpells.eviscerate or { 31016,", 1)],
+    # the settings window: other art there, and it folds up and changes its size
+    "UI/MainFrame/Window.lua": [
+        ("    local w, h = FRAME_WIDTH, FRAME_HEIGHT\n",
+         "    local w, h = FRAME_WIDTH, FRAME_HEIGHT\n"
+         "    if ns.ClassicWindowSize then w, h = ns.ClassicWindowSize(w, h) end\n", 1)],
+    "UI/MainFrame/Create.lua": [
+        ("        blizzClose:SetScript(\"OnClick\", function() f:Hide() end)\n",
+         "        blizzClose:SetScript(\"OnClick\", function() f:Hide() end)\n"
+         "        if ns.ClassicDressWindow then ns.ClassicDressWindow(f, titleBar, blizzClose) end\n", 1)],
+    "UI/MainFrame/Bars.lua": [
+        ("    doneBtn:SetPoint(\"RIGHT\", bottomBar, \"RIGHT\", -10, 0)\n",
+         "    doneBtn:SetPoint(\"RIGHT\", bottomBar, \"RIGHT\", ns.isClassic and -24 or -10, 0)\n", 1)],
+    "UI/Widgets/Dropdown.lua": [
+        ("    arrow:SetTexCoord(0.25, 0.75, 0.30, 0.80)\n",
+         "    arrow:SetTexCoord(0.25, 0.75, 0.30, 0.80)\n"
+         "    if ns.isClassic then\n"
+         "        arrow:SetTexture(\"Interface\\\\AddOns\\\\VuloPlates\\\\Media\\\\Icons\\\\ui\\\\arrow_down.tga\")\n"
+         "        arrow:SetTexCoord(0, 1, 0, 1)\n"
+         "    end\n", 1)],
     # a player has one name there, and a creature's would be cut at its first word
     "Modules/Nameplates/CastBar.lua": [
         ("    if not ns.CanRead(name) then return name end\n",

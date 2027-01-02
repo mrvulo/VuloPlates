@@ -182,6 +182,7 @@ function UI:CreateMainFrame()
         local blizzClose = CreateFrame("Button", nil, titleBar, "UIPanelCloseButtonNoScripts")
         blizzClose:SetPoint("TOPRIGHT", f, "TOPRIGHT", -2, 1)
         blizzClose:SetScript("OnClick", function() f:Hide() end)
+        if ns.ClassicDressWindow then ns.ClassicDressWindow(f, titleBar, blizzClose) end
     end
 
     -- the result list, the search itself and its keys: MainFrame/Search.lua

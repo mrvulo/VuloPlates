@@ -43,6 +43,7 @@ end
 
 local function fittedSize()
     local w, h = FRAME_WIDTH, FRAME_HEIGHT
+    if ns.ClassicWindowSize then w, h = ns.ClassicWindowSize(w, h) end
     -- The room is measured in UIParent units, the window is measured in its own:
     -- at half scale the same screen holds twice the design size. Dividing here is
     -- what lets scaling DOWN actually buy the window its full 1050x680 on a

@@ -251,6 +251,10 @@ function UI:CreateDropdown(parent, config)
     arrow:SetPoint("RIGHT", btn, "RIGHT", -6, 0)
     arrow:SetTexture("Interface\\Buttons\\UI-ScrollBar-ScrollDownButton-Up")
     arrow:SetTexCoord(0.25, 0.75, 0.30, 0.80)
+    if ns.isClassic then
+        arrow:SetTexture("Interface\\AddOns\\VuloPlates\\Media\\Icons\\ui\\arrow_down.tga")
+        arrow:SetTexCoord(0, 1, 0, 1)
+    end
     arrow:SetVertexColor(ns.TC("textDim"))
 
     local function setHovered(state)

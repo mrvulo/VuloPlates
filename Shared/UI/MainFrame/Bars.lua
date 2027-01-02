@@ -201,7 +201,7 @@ function MF.BuildBottomBar(f)
         label = L["Done"], width = 90, height = 26, primary = true,
         onClick = function() f:Hide() end,
     })
-    doneBtn:SetPoint("RIGHT", bottomBar, "RIGHT", -10, 0)
+    doneBtn:SetPoint("RIGHT", bottomBar, "RIGHT", ns.isClassic and -24 or -10, 0)
 
     -- the client cannot open a browser, so links are shown pre-selected for Ctrl+C
     StaticPopupDialogs["VPLATES_COPY_URL"] = StaticPopupDialogs["VPLATES_COPY_URL"] or {
