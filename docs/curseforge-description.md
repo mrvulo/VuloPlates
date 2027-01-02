@@ -1,38 +1,61 @@
-# VuloPlates
+VuloPlates replaces the enemy nameplates. Health, casts, threat, your debuffs and your quest progress are on the enemy itself, so you do not have to look for them at the edges of your screen.
 
-**Enemy nameplates that tell you what matters at a glance.** For World of Warcraft: Forever, Classic Era, Season of Discovery, Burning Crusade Anniversary and Titan Reforged, with a live preview for every setting.
+![What the plates show](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/features.png)
 
-## The bar
+| Game | Client |
+|---|---|
+| World of Warcraft: Forever | 1.60 |
+| Classic Era, Season of Discovery | 1.15 |
+| Burning Crusade Anniversary | 2.5 |
+| Titan Reforged | 3.80 |
 
-- Health with absorbs, and name, level and health text in the places you choose
-- Colours for casters, elites, bosses and quest enemies
-- Threat colours in groups, with their own set for tanks
-- Rare and elite icons, raid markers, and your quest progress ("3/8") right on the enemy
+It is one download for all of them. The settings are the same everywhere.
 
-## The cast bar
+## ![On the plate](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/head-plate.png)
 
-- Spell, time and the target of the cast
-- A colour for "can I interrupt this", and a mark where your interrupt comes ready during the cast
-- A flash when a cast was interrupted
+- Name, level and health. You choose which text goes left, right, in the middle or above the bar.
+- Quest enemies get their own colour and your progress, for example 3/8.
+- Icons for elites and rares, and the raid marker.
+- Enemies another player has tagged turn grey.
+- Your target has a white border, and the other plates fade back a little.
 
-## Debuffs and buffs
+## ![Casts and interrupts](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/head-cast.png)
 
-Your debuffs, enemy buffs and crowd control as icons with time and stacks. Each group has its own place, size, direction and border.
+The colour of the cast bar answers one question: can I interrupt this?
 
-## Target, focus and mouse
+- **Blue:** your interrupt is ready.
+- **Light grey:** it is on cooldown. A white line on the bar marks the moment it is back, so you can see whether you will make it.
+- **Dark grey:** this cast cannot be interrupted.
 
-Glow, border, highlight, arrows and scale for your target, a letter and colour for your focus, and a highlight for the plate under the mouse. Everything else can fade back.
+The bar also shows who the spell is aimed at. In Season of Discovery the rune interrupts of druids and paladins count as well.
 
-## Little helpers
+## ![Threat](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/head-threat.png)
 
-- **Execute glow:** the plate lights up once an enemy is low enough to finish.
-- **Overpower (warriors):** its icon appears above your target as soon as the target has dodged and you can use it. In the other stances it shows pale, as a cue to switch.
-- **Combo points** under the plate of your target.
+In a group the bar changes colour when an enemy turns to you, or is about to. Tanks have their own set of colours: one for an enemy that is slipping away, one for an enemy that is gone, one for an enemy another tank has.
 
-## Good to know
+## ![Debuffs and buffs](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/head-auras.png)
 
-- **Settings:** `/vuloplates`, or Escape, or Options, AddOns. Click a part of the preview to jump to its setting.
-- **VuloClassicUI** has nameplates of its own. While they are switched on, VuloPlates stays off.
-- Profiles per class, and strings to share them.
-- Languages: English, German, French, Spanish, Portuguese (Brazil), Russian, Chinese (simplified).
-- **Coming from VuloForeverUI?** The same nameplates are part of it, so you only need one of them. With both installed VuloForeverUI shows the plates and VuloPlates does nothing. To switch, log in once with both turned on, then turn VuloForeverUI off: your nameplate profiles come along.
+Your debuffs, the enemy's buffs and crowd control each have their own row with time and stacks. Side, size, number and direction can be set for each row.
+
+## ![When to press it](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/head-strike.png)
+
+![Rip is ready](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/rip.png)
+
+- **Warriors:** the Overpower icon after your target dodged. In the other stances it is pale, which means: change to Battle Stance.
+- **Druids:** Rip, once you have 3 combo points and the energy. Not while your Rip is still running, and not on enemies that turned out to be immune to bleeds.
+- **Rogues:** Eviscerate, the same way.
+- **Everyone:** the plate glows red when the enemy is below 20% health.
+
+Each of these can be switched off, and the icons can be moved.
+
+## ![Settings](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/head-settings.png)
+
+![The preview in the settings](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/preview.png)
+
+Type `/vuloplates`, or press Escape and click VuloPlates. The plate at the top changes while you move a slider. Click a part of it to get to its setting.
+
+Profiles can be set per class and shared as text. The addon is translated into German, French, Spanish, Portuguese, Russian and simplified Chinese.
+
+**If you also use one of my other addons:** VuloForeverUI has the same plates built in, and VuloClassicUI has its own. VuloPlates stays off beside VuloForeverUI, and beside VuloClassicUI while its nameplates are switched on, so you never get two on one enemy.
+
+Titan Reforged and the Chinese translation are new. If something looks wrong there, or anywhere else, tell me on [Discord](https://discord.gg/mxhvFBSXSf) or [GitHub](https://github.com/mrvulo/VuloPlates/issues). A screenshot helps.

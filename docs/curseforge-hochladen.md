@@ -7,7 +7,7 @@ Projekt-ID: 1909180 (steht als `X-Curse-Project-ID` in `VuloPlates.toc`).
 | Feld | Eintrag |
 |---|---|
 | Name | VuloPlates |
-| Kurzbeschreibung | Enemy nameplates for World of Warcraft: Forever: health, cast bar, threat colours, debuffs, target effects, and an Overpower alert for warriors. |
+| Kurzbeschreibung | Enemy nameplates for Forever, Classic Era, Season of Discovery, Burning Crusade Anniversary and Titan Reforged: casts, threat, debuffs, quest progress. |
 | Hauptkategorie | Unit Frames |
 | Lizenz | MIT License |
 | Logo | `docs/logo.png` (512 x 512) |
