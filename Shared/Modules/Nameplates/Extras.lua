@@ -468,10 +468,47 @@ local REFRESH = 2
 local LANDED = 0.5                  -- the points go this close to a cast that landed
 local dotEnds = {}                  -- [guid] = when it runs out
 local spentAt = -math.huge          -- when the points last went down
+local ripAt                         -- when the bleed was last cast
 
 local function readableGUID(unit)
     local guid = UnitGUID(unit)
     return ns.CanRead(guid) and type(guid) == "string" and guid or nil
+end
+
+-- Enemies that do not bleed. The client tells of none beforehand, and the kind
+-- of creature settles only one case: nothing mechanical bleeds (of the undead
+-- the ghosts do not, but skeletons and ghouls do). The rest is learned: Rip met
+-- by "immune" marks that creature for good, for every character. One that did
+-- take it is kept as `false`, which also outweighs the kind.
+local MECHANICAL = 9                -- UnitCreatureType's number
+local REPORTED = 0.5                -- "immune" comes this close to the cast, before or after it
+local immuneAt, immunePlate = -math.huge, nil
+
+local function creatureOf(unit)
+    local guid = readableGUID(unit)
+    return guid and tonumber(guid:match("^%a+%-%d+%-%d+%-%d+%-%d+%-(%d+)%-")) or nil
+end
+
+local function bleedless(plate)
+    if plate.bleedless ~= nil then return plate.bleedless end
+    local known, id = ns.db.global.bleedless, creatureOf(plate.unit)
+    if known and id and known[id] ~= nil then return known[id] end
+    if ns.MechanicalsBleed then return false end
+    local _, kind = UnitCreatureType(plate.unit)
+    return ns.CanRead(kind) and kind == MECHANICAL
+end
+
+-- By creature where its number can be read, else for this enemy's plate alone.
+function Extras.LearnBleed(id, immune, plate)
+    if immune then immuneAt, immunePlate = GetTime(), plate or alertPlate end
+    if id then
+        local global = ns.db.global
+        global.bleedless = global.bleedless or {}
+        global.bleedless[id] = immune
+    elseif plate then
+        plate.bleedless = immune
+    end
+    if alertPlate then Extras.UpdateAlert(alertPlate) end
 end
 
 local function dotRuns(plate)
@@ -482,6 +519,7 @@ end
 
 local function dotCast(lasts)
     local at, plate, guid = GetTime(), alertPlate, readableGUID("target")
+    ripAt = at
     for g, ends in pairs(dotEnds) do
         if ends <= at then dotEnds[g] = nil end
     end
@@ -493,12 +531,21 @@ local function dotCast(lasts)
     end
     if guid then dotEnds[guid] = ends end
     if plate then plate.dotEnds = ends end
+    local id = plate and creatureOf(plate.unit)
+    local function immune() return plate and immunePlate == plate and math.abs(immuneAt - at) <= REPORTED end
+    if immune() then Extras.LearnBleed(id, true, plate) end
     -- "Succeeded" also comes for a cast that was dodged or missed. That one
     -- keeps the points: then what was there before still counts.
     C_Timer.After(LANDED, function()
         local v = UnitPower("player", Enum.PowerType.ComboPoints)
         if ns.CanRead(v) and type(v) == "number" and v > 0 and spentAt < at - LANDED then
             set(ends, was)
+        elseif plate and ns.CanRead(v) and v == 0 and not immune() then
+            -- It took it after all: a passing immunity had been noted. Only a
+            -- note is taken back, never the kind: no report is no proof.
+            local known = ns.db.global.bleedless
+            if id and known and known[id] then Extras.LearnBleed(id, false)
+            elseif not id and plate.bleedless then Extras.LearnBleed(nil, false, plate) end
         end
     end)
 end
@@ -512,6 +559,7 @@ local function paintFinisher(plate)
     if not ns.Exists(usable) then usable = false end
     if not ns.IsSecret(usable) and not usable then plate.alert:Hide(); return end
     if dotRuns(plate) then plate.alert:Hide(); return end
+    if Extras.AlertKind().lasts and bleedless(plate) then plate.alert:Hide(); return end
     local enough = pointsAlpha(NP.db().finisherPoints)
     if not ns.Exists(enough) or (ns.CanRead(enough) and enough == 0) then plate.alert:Hide(); return end
     styleAlert(plate, false)
@@ -608,6 +656,16 @@ end
 
 -- An enemy avoided something, anybody's: it only counts next to a new point.
 function Extras.OnUnitCombat(_, unit, action)
+    if finisher then
+        if not ns.CanRead(action) or action ~= "IMMUNE" or not ns.CanRead(unit) then return end
+        local plate = NP.plates[unit] or (unit == "target" and alertPlate) or nil
+        if not plate then return end
+        immuneAt, immunePlate = GetTime(), plate
+        if plate == alertPlate and ripAt and immuneAt - ripAt <= REPORTED then
+            Extras.LearnBleed(creatureOf(plate.unit), true, plate)
+        end
+        return
+    end
     if not overpower or not ns.CanRead(action) or action ~= "DODGE" then return end
     if not ns.CanRead(unit) or type(unit) ~= "string" then return end
     local plate = NP.plates[unit] or (unit == "target" and alertPlate) or nil
@@ -675,7 +733,8 @@ end
 -- The plate goes back to the pool: the next enemy on it has dodged nothing.
 function Extras.DropAlert(plate)
     Extras.HideAlert(plate)
-    plate.dotEnds = nil
+    plate.dotEnds, plate.bleedless = nil, nil
+    if immunePlate == plate then immunePlate = nil end
     if dodger == plate then dodger = nil end
     if dodgePlate == plate then dodgePlate = nil end
 end
@@ -712,7 +771,7 @@ function Extras.ResolveAlert()
 end
 
 -- The two events only the icon needs: what the player casts, and for Overpower
--- UNIT_COMBAT. That one comes for everybody around and often: a frame of its own
+-- and a bleed UNIT_COMBAT. That one comes for everybody around and often: a frame of its own
 -- takes it on the shortest way, and only while there is an icon to show at all.
 local watcher = CreateFrame("Frame")
 watcher:SetScript("OnEvent", function(_, event, ...)
@@ -720,11 +779,11 @@ watcher:SetScript("OnEvent", function(_, event, ...)
 end)
 
 function Extras.WatchAlert()
-    local want = NP.mod.active and alertOn(NP.db()) and (overpower and "dodge" or "cast") or false
+    local want = NP.mod.active and alertOn(NP.db()) and ((overpower or Extras.AlertKind().lasts) and "combat" or "cast") or false
     if watcher.on == want then return end
     watcher.on = want
     watcher:UnregisterAllEvents()
-    if want == "dodge" then watcher:RegisterEvent("UNIT_COMBAT") end
+    if want == "combat" then watcher:RegisterEvent("UNIT_COMBAT") end
     if want then watcher:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player") end
 end
 
