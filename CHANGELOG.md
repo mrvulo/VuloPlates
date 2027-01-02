@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2
+
+- VuloPlates now also runs on Titan Reforged, with the interrupts, ranks and
+  crowd control of Wrath of the Lich King, death knights included.
+- Classic versions: names and numbers have the same size on every plate. Some
+  plates kept smaller letters than the others.
+
 ## 0.3.1
 
 Classic Era, Season of Discovery and Burning Crusade Anniversary:

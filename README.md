@@ -1,7 +1,7 @@
 # VuloPlates
 
 Enemy nameplates for **World of Warcraft: Forever**, **Classic Era** (Season of
-Discovery included) and **Burning Crusade Anniversary**.
+Discovery included), **Burning Crusade Anniversary** and **Titan Reforged**.
 
 - Health with absorbs, name, level and health text in the places you choose
 - Cast bar with icon, time, target and a colour for "can I interrupt this"

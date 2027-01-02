@@ -1,7 +1,7 @@
 -- VuloPlates / Own / Classic
 --
--- What Classic Era (Season of Discovery included) and The Burning Crusade
--- Anniversary need on top. They run the same nameplate code as Forever, with a
+-- What Classic Era (Season of Discovery included), The Burning Crusade
+-- Anniversary and Titan Reforged need on top. They run the same nameplate code as Forever, with a
 -- few things missing or answered elsewhere. On Forever this file ends at the
 -- next line, and nothing it defines exists there: the copied code asks for
 -- each of these names and goes its own way without them (CLASSIC in
@@ -20,8 +20,9 @@ if C_AddOns.IsAddOnLoaded("VuloClassicUI") == true and type(suite) == "table"
 end
 
 -- ---------------------------------------------------------------------------
--- Spells, highest rank first. The ranks of The Burning Crusade are in the same
--- lists: one the character does not have is passed over.
+-- Spells, highest rank first. The ranks of The Burning Crusade and of Wrath of
+-- the Lich King are in the same lists: one the character does not have is
+-- passed over.
 -- ---------------------------------------------------------------------------
 ns.ClassicSpells = {
     kick = {
@@ -35,13 +36,23 @@ ns.ClassicSpells = {
         410176,                                                 -- Skull Bash (Season of Discovery)
         16979,                                                  -- Feral Charge
         425609,                                                 -- Rebuke (Season of Discovery)
+        57994,                                                  -- Wind Shear
+        47528, 47476,                                           -- Mind Freeze, Strangulate
     },
     magic    = { 370, 8012, 527, 988, 30449 },                  -- Purge, Dispel Magic, Spellsteal
-    magicPet = { 19505, 19731, 19734, 19736, 27276, 27277 },    -- Devour Magic
-    shield   = { 23922, 23923, 23924, 23925, 25258, 30356 },    -- Shield Slam
-    rip      = { 27008, 9896, 9894, 9752, 9493, 9492, 1079 },
-    eviscerate = { 26865, 31016, 11300, 11299, 8624, 8623, 6762, 6761, 6760, 2098 },
+    magicPet = { 19505, 19731, 19734, 19736, 27276, 27277, 48011 },    -- Devour Magic
+    shield   = { 23922, 23923, 23924, 23925, 25258, 30356, 47487, 47488 },    -- Shield Slam
+    rip      = { 49800, 49799, 27008, 9896, 9894, 9752, 9493, 9492, 1079 },
+    eviscerate = { 48668, 48667, 26865, 31016, 11300, 11299, 8624, 8623, 6762, 6761, 6760, 2098 },
 }
+
+-- In Wrath of the Lich King Earth Shock interrupts nothing, Wind Shear does.
+if ns.isTitan then
+    local shock = { [25454] = true, [10414] = true, [10413] = true, [10412] = true,
+        [8046] = true, [8045] = true, [8044] = true, [8042] = true }
+    local list = ns.ClassicSpells.kick
+    for i = #list, 1, -1 do if shock[list[i]] then table.remove(list, i) end end
+end
 
 -- A warrior may know Pummel and Shield Bash. With a shield in hand it is the
 -- bash that can be used, without one it is not.

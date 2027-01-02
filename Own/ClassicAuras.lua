@@ -1,6 +1,6 @@
 -- VuloPlates / Own / ClassicAuras
 --
--- The icon rows on Classic Era and The Burning Crusade Anniversary. Forever's
+-- The icon rows on the Classic versions. Forever's
 -- client builds them itself: Auras.lua makes an "AuraContainer", tells it what
 -- to show and how, and never reads an aura. That frame does not exist here, but
 -- auras can be read, so this is a frame with the same methods that does the
@@ -27,6 +27,11 @@ for _, id in ipairs({
     853, 5588, 5589, 10308, 20066, 10326,                           -- Hammer of Justice, Repentance, Turn Evil
     5246, 12809, 7922, 20253, 20614, 20615, 25274,                  -- Intimidating Shout, Concussion Blow, Charge
     20549, 1098, 11725, 11726,                                      -- War Stomp, Enslave Demon
+    -- Wrath of the Lich King
+    42917, 42949, 42950, 44572, 51514, 53308,       -- Frost Nova, Dragon's Breath, Deep Freeze, Hex, Roots
+    47859, 47860, 47846, 47847, 64044,              -- Death Coil, Shadowfury, Psychic Horror
+    51724, 49802, 49803, 49011, 49012, 60210,       -- Sap, Maim, Pounce, Wyvern Sting, Freezing Arrow
+    46968, 49203, 47481,                            -- Shockwave, Hungering Cold, Gnaw
 }) do CC[id] = true end
 
 local function isCC(id)

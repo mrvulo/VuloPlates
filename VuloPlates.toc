@@ -1,10 +1,10 @@
-## Interface: 16001, 11509, 20506
+## Interface: 16001, 11509, 20506, 38002
 ## Title: |cff9b6cffVuloPlates|r
 ## Notes: Enemy nameplates with health, cast bar, threat colours, debuffs and target effects
 ## Notes-deDE: Namensplaketten für Gegner mit Leben, Zauberleiste, Bedrohungsfarben, Debuffs und Zieleffekten
 ## Author: Vulo
 ## Category: VuloUI
-## Version: 0.3.1
+## Version: 0.3.2
 ## SavedVariables: VuloPlatesDB
 ## SavedVariablesPerCharacter: VuloPlatesCharDB
 ## OptionalDeps: VuloForeverUI, VuloClassicUI
@@ -88,6 +88,7 @@ Shared\Modules\Nameplates\Friendly.lua
 Shared\Modules\Nameplates\Extras.lua
 Own\ClassicOverpower.lua
 Shared\Modules\Nameplates\Plate.lua
+Own\ClassicPlates.lua
 Shared\Modules\Nameplates\Preview.lua
 Shared\Modules\Nameplates\Import.lua
 Shared\Modules\Nameplates\Options.lua

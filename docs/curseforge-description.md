@@ -1,6 +1,6 @@
 # VuloPlates
 
-**Enemy nameplates that tell you what matters at a glance.** For World of Warcraft: Forever, Classic Era, Season of Discovery and Burning Crusade Anniversary, with a live preview for every setting.
+**Enemy nameplates that tell you what matters at a glance.** For World of Warcraft: Forever, Classic Era, Season of Discovery, Burning Crusade Anniversary and Titan Reforged, with a live preview for every setting.
 
 ## The bar
 

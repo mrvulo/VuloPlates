@@ -36,6 +36,7 @@ OWN_AT = {
     "Own/ClassicWindow.lua": "UI/MainFrame/Tabs.lua",
     "Own/ClassicMenu.lua": "UI/GameMenuButton.lua",
     "Own/ClassicOverpower.lua": "Modules/Nameplates/Extras.lua",
+    "Own/ClassicPlates.lua": "Modules/Nameplates/Plate.lua",
     "Own/Locales.lua": "Locales/ptBR.lua",
     "Own/Host.lua": "UI/OptionsBuilder/Page.lua",
     "Own/Takeover.lua": "Modules/Profiles.lua",
@@ -47,8 +48,8 @@ OWN_ART = {"Media/Icons/vuloplates.tga"}
 # the nameplates come first: the window opens on the first module there is
 FIRST = re.compile(r"^Modules/Nameplates/")
 
-# VuloForeverUI is for one client; this addon also runs on Classic Era and The
-# Burning Crusade Anniversary. What those need is in Own/Classic*.lua, and these
+# VuloForeverUI is for one client; this addon also runs on Classic Era, The
+# Burning Crusade Anniversary and Titan Reforged. What those need is in Own/Classic*.lua, and these
 # are the only places of the copies that know of it. Every one falls through to
 # the original line on Forever, where ns.isClassic is false and no ns.Classic*
 # exists. file -> (original, copy, how often it is there); any other count stops
@@ -56,11 +57,13 @@ FIRST = re.compile(r"^Modules/Nameplates/")
 CLASSIC = {
     "Core/Namespace.lua": [
         ("if not ns.isForever then\n",
-         "-- Classic Era with its seasons, and The Burning Crusade Anniversary.\n"
-         "ns.isClassic = (_iface >= 11500 and _iface < 12000) or (_iface >= 20500 and _iface < 30000)\n\n"
+         "-- Classic Era with its seasons, The Burning Crusade Anniversary, and Titan\n"
+         "-- Reforged (Wrath of the Lich King, 3.80).\n"
+         "ns.isTitan = _iface >= 38000 and _iface < 39000\n"
+         "ns.isClassic = (_iface >= 11500 and _iface < 12000) or (_iface >= 20500 and _iface < 30000) or ns.isTitan\n\n"
          "if not (ns.isForever or ns.isClassic) then\n", 1),
         ("this addon is for World of Warcraft: Forever\"\n        .. \" (interface 16001) and does",
-         "this addon is for World of Warcraft: Forever,\"\n        .. \" Classic Era and Burning Crusade Anniversary and does", 1),
+         "this addon is for World of Warcraft: Forever,\"\n        .. \" Classic Era, Burning Crusade Anniversary and Titan Reforged and does", 1),
     ],
     # there the client fades all but the target by itself, on top of our own fading
     "Modules/Nameplates/Nameplates.lua": [

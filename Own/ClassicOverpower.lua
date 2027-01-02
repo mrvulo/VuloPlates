@@ -13,9 +13,10 @@ local NP = ns.NP
 
 local WINDOW = 5                -- seconds the chance lasts
 local OVERPOWER = 7384          -- matched by name: every rank
--- Season of Discovery, the rune Taste for Blood: a Rend that ticks allows
--- Overpower without a dodge, on any enemy, while this buff is up.
-local TASTE_FOR_BLOOD = 426969
+-- Taste for Blood, a rune in Season of Discovery and a talent in Titan Reforged:
+-- a Rend that ticks allows Overpower without a dodge, on any enemy, while this
+-- buff is up.
+local TASTE_FOR_BLOOD = ns.isTitan and 60503 or 426969
 
 local dodger, ends = nil, 0     -- GUID of the enemy that dodged, and until when
 

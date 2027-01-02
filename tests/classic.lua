@@ -171,6 +171,30 @@ combo = 1; power("UNIT_POWER_FREQUENT"); is(gains, 1, "a new point")
 combo = 0; power("PLAYER_TARGET_CHANGED"); is(gains, 2, "another enemy has none")
 combo = 1; power("PLAYER_TARGET_CHANGED"); is(gains, 2, "back again is no new point"); is(drawn, 3, "but the points are drawn")
 
+-- plates: the interface's scale, whatever the client does with its own -------------
+do
+    local ui, after = 0.65, {}
+    local was = C_Timer
+    C_Timer = { After = function(_, f) after[#after + 1] = f end }
+    UIParent.SetScale = function(self, v) self.scale = v end
+    UIParent.GetEffectiveScale = function() return ui end
+    local function text() return { size = 13, sets = 0, GetFont = function(t) return "f", t.size, "" end, SetFont = function(t, _, n) t.size = n; t.sets = t.sets + 1 end } end
+    local P = { SetUnit = function(self, unit) self.unit = unit; self:SetScale(1) end }
+    local t = { isClassic = true, Num = function(v, d) return type(v) == "number" and v or d end, NP = { Plate = P, plates = {} } }
+    assert(loadfile(root .. "Own/ClassicPlates.lua"))("VuloPlates", t)
+    local screen = frames[#frames]
+    local plate = { texts = { Left = text() }, SetIgnoreParentScale = function(self, on) self.free = on end }
+    for _, k in ipairs({ "castName", "castTarget", "castTargetMe", "castTimer", "questText", "focusLetter" }) do plate[k] = text() end
+    for k, v in pairs(P) do plate[k] = v end
+    plate:SetUnit("mob"); is(plate.free, true, "out of the client's scale"); is(plate.scale, 0.65, "the interface's instead")
+    after[1](); is(plate.texts.Left.sets, 2, "letters laid out again"); is(plate.texts.Left.size, 13, "in the same size"); is(plate.castName.sets, 2, "the cast bar's too")
+    plate:SetUnit("mob"); plate.unit = "other"; after[2](); is(plate.texts.Left.sets, 2, "not on another unit")
+    plate:SetScale(1.2); is(plate.scale, 0.65 * 1.2, "our own scale on top")
+    t.NP.plates.mob = plate; plate.scaleCur = 1; ui = 1; screen.scripts.OnEvent(screen); is(plate.scale, 1, "a new interface scale")
+    plate.isPreview = true; plate.free = nil; plate:SetScale(0.8); is(plate.scale, 0.8, "the preview is left alone"); is(plate.free, nil, "and stays in its window")
+    C_Timer = was
+end
+
 -- interrupts, main tank, values given back ------------------------------------------
 do
     local off, class = nil, "WARRIOR"
@@ -189,6 +213,13 @@ do
     end
     local at, n = order(); is(at[6554] < at[72], true, "no shield: Pummel")
     off = 1; local with, m = order(); is(with[72] < with[6554], true, "shield: Shield Bash"); is(m, n, "none lost")
+    local function has(titan, id)
+        local x = { isClassic = true, isTitan = titan, AurasRestricted = function() return false end }
+        assert(loadfile(root .. "Own/Classic.lua"))("VuloPlates", x)
+        for _, k in ipairs(x.ClassicSpells.kick) do if k == id then return true end end
+        return false
+    end
+    is(has(false, 8042), true, "Earth Shock interrupts"); is(has(true, 8042), false, "not on Titan Reforged"); is(has(true, 57994), true, "Wind Shear does")
     GetPartyAssignment = function(what, unit) return what == "MAINTANK" and unit == "raid1" end
     is(t.ClassicMainTank("raid1"), true, "main tank"); is(t.ClassicMainTank("raid2"), false, "not one")
     local set, fight = {}, true
