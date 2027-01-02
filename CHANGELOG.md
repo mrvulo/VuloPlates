@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3
+
+- Druids: no Rip icon on enemies that do not bleed. Mechanical ones are known from
+  the start (Forever and Classic Era); every other kind of enemy is remembered
+  as soon as it turns out immune, for all your characters.
+
 ## 0.3.2
 
 - VuloPlates now also runs on Titan Reforged, with the interrupts, ranks and

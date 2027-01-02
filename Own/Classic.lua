@@ -107,6 +107,9 @@ function ns.ClassicGiveBack()
     end
 end
 
+-- Since patch 2.4 mechanical creatures bleed like any other.
+ns.MechanicalsBleed = select(4, GetBuildInfo()) >= 20000
+
 -- ---------------------------------------------------------------------------
 -- Combo points sit on the target here, and the client has a function of its
 -- own for them. Its power event does not name them either, so the count is

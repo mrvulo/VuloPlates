@@ -37,6 +37,7 @@ OWN_AT = {
     "Own/ClassicMenu.lua": "UI/GameMenuButton.lua",
     "Own/ClassicOverpower.lua": "Modules/Nameplates/Extras.lua",
     "Own/ClassicPlates.lua": "Modules/Nameplates/Plate.lua",
+    "Own/ClassicBleeds.lua": "Modules/Nameplates/Extras.lua",
     "Own/Locales.lua": "Locales/ptBR.lua",
     "Own/Host.lua": "UI/OptionsBuilder/Page.lua",
     "Own/Takeover.lua": "Modules/Profiles.lua",

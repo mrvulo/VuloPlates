@@ -57,6 +57,7 @@ QUEST_MONSTERS_KILLED = "%s slain: %d/%d"
 function GetNumQuestLogEntries() return 2 end
 function GetQuestLogTitle(i) return "t", 1, nil, i == 1, false, nil, nil, i == 2 and 55 or 0 end
 function UnitClassBase() return "MAGE" end
+function GetBuildInfo() return "1.15.9", "1", "", 11509 end
 function UnitGUID(u) return "guid-" .. u end
 local later = {}
 C_Timer = { After = function(_, f) later[#later + 1] = f end }
@@ -266,6 +267,28 @@ do
     class = "MAGE"; is(make(true).ClassicDodged, nil, "warriors only"); class = "WARRIOR"
     is(make(false).ClassicDodged, nil, "not on Forever")
     now = 100
+end
+
+-- bleeds ------------------------------------------------------------------------------
+do
+    local entry, learned = {}, {}
+    function UnitClassBase() return "DRUID" end
+    C_CombatLog = { GetCurrentEventInfo = function() return unpack(entry, 1, 15) end, IsCombatLogRestricted = function() return false end }
+    C_Spell.GetSpellName = function(id) return ({ [1079] = "Rip", [1822] = "Rake" })[id] end
+    local known = {}
+    local t = { isClassic = true, db = { global = { bleedless = known } }, NP = { mod = { active = true }, db = function() return { finisherEnabled = true } end,
+        Extras = { WatchAlert = function() end, LearnBleed = function(id, v) known[id] = v; learned[#learned + 1] = id .. "=" .. tostring(v) end } } }
+    local first = #frames
+    assert(loadfile(root .. "Own/ClassicBleeds.lua"))("VuloPlates", t); t.NP.Extras.WatchAlert()
+    local f = frames[first + 1]
+    local function say(event, target, name, d) entry = { 0, event, false, "x", "", 0, 0, target, "", 0, 0, 1, name, 1, d }; f.scripts.OnEvent(f) end
+    local ghost, ghoul = "Creature-0-1-0-5-8540-0000AB", "Creature-0-1-0-5-8531-0000CD"
+    say("SPELL_MISSED", ghost, "Rip", "DODGE"); is(#learned, 0, "a dodge tells nothing")
+    say("SPELL_MISSED", ghost, "Moonfire", "IMMUNE"); is(#learned, 0, "nor another spell")
+    say("SPELL_MISSED", "Player-1-ABC", "Rip", "IMMUNE"); is(#learned, 0, "nor a player")
+    say("SPELL_MISSED", ghost, "Rip", "IMMUNE"); say("SPELL_MISSED", ghost, "Rake", "IMMUNE"); is(table.concat(learned, " "), "8540=true", "immune, noted once")
+    say("SPELL_PERIODIC_DAMAGE", ghoul, "Rip", 50); is(#learned, 1, "one that bleeds needs no note")
+    say("SPELL_PERIODIC_DAMAGE", ghost, "Rake", 50); is(learned[2], "8540=false", "but it takes a wrong one back")
 end
 
 -- quest mobs --------------------------------------------------------------------
