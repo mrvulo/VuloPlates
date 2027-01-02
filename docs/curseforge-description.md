@@ -37,7 +37,7 @@ Your debuffs, the enemy's buffs and crowd control each have their own row with t
 
 ## ![When to press it](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/head-strike.png)
 
-![Rip is ready](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/rip.png)
+![Rip is ready](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/rip-en.png)
 
 - **Warriors:** the Overpower icon after your target dodged. In the other stances it is pale, which means: change to Battle Stance.
 - **Druids:** Rip, once you have 3 combo points and the energy. Not while your Rip is still running, and not on enemies that turned out to be immune to bleeds.
@@ -48,7 +48,7 @@ Each of these can be switched off, and the icons can be moved.
 
 ## ![Settings](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/head-settings.png)
 
-![The preview in the settings](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/preview.png)
+![The preview in the settings](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/preview-en.png)
 
 Type `/vuloplates`, or press Escape and click VuloPlates. The plate at the top changes while you move a slider. Click a part of it to get to its setting.
 
