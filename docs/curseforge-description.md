@@ -1,7 +1,5 @@
 VuloPlates replaces the enemy nameplates. Health, casts, threat, your debuffs and your quest progress are on the enemy itself, so you do not have to look for them at the edges of your screen.
 
-![What the plates show](https://raw.githubusercontent.com/mrvulo/VuloPlates/master/docs/curseforge/features.png)
-
 | Game | Client |
 |---|---|
 | World of Warcraft: Forever | 1.60 |
