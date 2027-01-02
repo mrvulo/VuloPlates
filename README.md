@@ -11,7 +11,8 @@ Discovery included), **Burning Crusade Anniversary** and **Titan Reforged**.
   the mouse
 - Warriors: the Overpower icon above the target once it has dodged
 - Profiles per class, and strings to share them
-- German, English, French, Spanish, Portuguese (Brazil), Russian
+- German, English, French, Spanish, Portuguese (Brazil), Russian,
+  Chinese (simplified)
 
 The settings open from the game menu (Escape), from Options, AddOns, or with
 `/vuloplates`.

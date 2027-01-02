@@ -17,3 +17,10 @@ function ns.Resting()
 end
 
 if ns.Resting() then ns.disabled = true end
+
+-- The font that comes with the addon has no Chinese and no Korean characters:
+-- names and settings would be empty boxes. On those clients the game's own text
+-- font takes its place (Base.lua); everywhere else this stays nil.
+local CJK = { zhCN = "Fonts\\ARKai_T.ttf", zhTW = "Fonts\\blei00d.TTF", koKR = "Fonts\\2002.TTF" }
+local own = CJK[GetLocale()]
+ns.CJK_FONT = own and (STANDARD_TEXT_FONT or own) or nil

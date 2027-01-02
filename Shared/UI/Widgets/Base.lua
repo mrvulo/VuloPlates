@@ -9,7 +9,7 @@ local UI = ns.UI
 UI._W = UI._W or {}
 local W = UI._W
 
-local FONT_PATH = "Interface\\AddOns\\VuloPlates\\Media\\Fonts\\Expressway.TTF"
+local FONT_PATH = ns.CJK_FONT or "Interface\\AddOns\\VuloPlates\\Media\\Fonts\\Expressway.TTF"
 UI.FONT_PATH  = FONT_PATH
 -- Default outline flags for text that names none. The global-font settings
 -- overwrite BOTH fields early at ADDON_LOADED; UI.Font must therefore read the

@@ -34,5 +34,5 @@ Glow, border, highlight, arrows and scale for your target, a letter and colour f
 - **Settings:** `/vuloplates`, or Escape, or Options, AddOns. Click a part of the preview to jump to its setting.
 - **VuloClassicUI** has nameplates of its own. While they are switched on, VuloPlates stays off.
 - Profiles per class, and strings to share them.
-- Languages: English, German, French, Spanish, Portuguese (Brazil), Russian.
+- Languages: English, German, French, Spanish, Portuguese (Brazil), Russian, Chinese (simplified).
 - **Coming from VuloForeverUI?** The same nameplates are part of it, so you only need one of them. With both installed VuloForeverUI shows the plates and VuloPlates does nothing. To switch, log in once with both turned on, then turn VuloForeverUI off: your nameplate profiles come along.

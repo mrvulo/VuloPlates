@@ -2,9 +2,10 @@
 ## Title: |cff9b6cffVuloPlates|r
 ## Notes: Enemy nameplates with health, cast bar, threat colours, debuffs and target effects
 ## Notes-deDE: Namensplaketten für Gegner mit Leben, Zauberleiste, Bedrohungsfarben, Debuffs und Zieleffekten
+## Notes-zhCN: 敌方姓名板：生命值、施法条、仇恨颜色、减益效果和目标效果
 ## Author: Vulo
 ## Category: VuloUI
-## Version: 0.3.3
+## Version: 0.3.4
 ## SavedVariables: VuloPlatesDB
 ## SavedVariablesPerCharacter: VuloPlatesCharDB
 ## OptionalDeps: VuloForeverUI, VuloClassicUI
@@ -28,6 +29,7 @@ Shared\Locales\esES.lua
 Shared\Locales\ruRU.lua
 Shared\Locales\ptBR.lua
 Own\Locales.lua
+Own\LocalesZh.lua
 Shared\Core\Utils.lua
 Shared\Core\Slash.lua
 Shared\Core\Secret.lua

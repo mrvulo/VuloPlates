@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.4
+
+- Simplified Chinese (简体中文), for Titan Reforged and every other Chinese client.
+- On Chinese and Korean clients names, numbers and settings are written in the
+  game's own font. The font of the addon has none of their characters.
+
 ## 0.3.3
 
 - Druids: no Rip icon on enemies that do not bleed. Mechanical ones are known from

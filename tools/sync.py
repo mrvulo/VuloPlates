@@ -39,6 +39,7 @@ OWN_AT = {
     "Own/ClassicPlates.lua": "Modules/Nameplates/Plate.lua",
     "Own/ClassicBleeds.lua": "Modules/Nameplates/Extras.lua",
     "Own/Locales.lua": "Locales/ptBR.lua",
+    "Own/LocalesZh.lua": "Locales/ptBR.lua",
     "Own/Host.lua": "UI/OptionsBuilder/Page.lua",
     "Own/Takeover.lua": "Modules/Profiles.lua",
     "Own/Settings.lua": "Modules/Profiles.lua",
@@ -102,6 +103,9 @@ CLASSIC = {
          "    if battle and not short then\n", 1),
         ("ranks = { 9896,", "ranks = ns.ClassicSpells and ns.ClassicSpells.rip or { 9896,", 1),
         ("ranks = { 31016,", "ranks = ns.ClassicSpells and ns.ClassicSpells.eviscerate or { 31016,", 1)],
+    # clients whose characters the font of the addon does not have (Own/Boot.lua)
+    "UI/Widgets/Base.lua": [
+        ("local FONT_PATH = \"", "local FONT_PATH = ns.CJK_FONT or \"", 1)],
     # the settings window: other art there, and it folds up and changes its size
     "UI/MainFrame/Window.lua": [
         ("    local w, h = FRAME_WIDTH, FRAME_HEIGHT\n",
@@ -186,6 +190,8 @@ def build():
         used.update(STRING.findall(text))
         out["Shared/" + f] = NOTE + text
     for f in sorted(os.listdir(f"{ROOT}/Own")):
+        if f == "LocalesZh.lua":        # names every string itself
+            continue
         used.update(STRING.findall(read(f"{ROOT}/Own/{f}")))
     own = {code: set() for code in LOCALES}
     code = None

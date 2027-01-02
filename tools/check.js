@@ -40,6 +40,8 @@ for (const f of onDisk) {
     if (!["", ".tga", ".blp"].some(x => fs.existsSync(path.join(root, art + x)))) errors.push(f + ": no art " + art);
   }
 }
+const zh = read("Own/LocalesZh.lua");
+for (const k of keys) if (!zh.includes(`["${k}"] =`)) errors.push("zhCN lacks " + k);
 for (const code of ["deDE", "frFR", "esES", "ruRU", "ptBR"]) {
   const own = read("Own/Locales.lua").split('ns:RegisterLocale("').filter(b => b.startsWith(code)).join("");
   const have = read(`Shared/Locales/${code}.lua`) + own;
