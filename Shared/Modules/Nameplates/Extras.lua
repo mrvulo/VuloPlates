@@ -540,7 +540,8 @@ local function paintAlert()
     local open = NP.db().overpowerAnyStance and not dead and windowOn(plate)
     -- Nearly always the answer is a plain "no": then the frame is hidden, which
     -- stops its pulse too, and the cooldown is not even asked for.
-    if battle then
+    local short = ns.isClassic and open and C_Spell.IsSpellUsable(overpower) ~= true
+    if battle and not short then
         local usable = not dead and C_Spell.IsSpellUsable(overpower)
         -- Both answers may be secret: "nothing" is found by type, the rest folded.
         if not ns.Exists(usable) then usable = false end

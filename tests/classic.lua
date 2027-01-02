@@ -56,6 +56,7 @@ C_QuestLog = { GetQuestObjectives = function() return objectives end }
 QUEST_MONSTERS_KILLED = "%s slain: %d/%d"
 function GetNumQuestLogEntries() return 2 end
 function GetQuestLogTitle(i) return "t", 1, nil, i == 1, false, nil, nil, i == 2 and 55 or 0 end
+function UnitClassBase() return "MAGE" end
 function UnitGUID(u) return "guid-" .. u end
 local later = {}
 C_Timer = { After = function(_, f) later[#later + 1] = f end }
@@ -169,6 +170,38 @@ combo = 0; power("PLAYER_TARGET_CHANGED"); gains, drawn = 0, 0
 combo = 1; power("UNIT_POWER_FREQUENT"); is(gains, 1, "a new point")
 combo = 0; power("PLAYER_TARGET_CHANGED"); is(gains, 2, "another enemy has none")
 combo = 1; power("PLAYER_TARGET_CHANGED"); is(gains, 2, "back again is no new point"); is(drawn, 3, "but the points are drawn")
+
+-- interrupts, main tank, values given back ------------------------------------------
+do
+    local off, class = nil, "WARRIOR"
+    function UnitClassBase() return class end
+    function GetInventoryItemID() return off end
+    C_Item = { GetItemInfoInstant = function() return 1, "", "", "", 0, 4, 6 end }
+    Enum.ItemClass, Enum.ItemArmorSubclass = { Armor = 4 }, { Shield = 6 }
+    Enum.NamePlateStackType = { Enemy = 1 }
+    local t, hand = load(true)
+    for _, f in ipairs(frames) do if f.events.PLAYER_EQUIPMENT_CHANGED then hand = f end end
+    local function order()
+        hand.scripts.OnEvent(hand)
+        local at, list = {}, t.ClassicSpells.kick
+        for i, id in ipairs(list) do is(at[id], nil, "no id twice"); at[id] = i end
+        return at, #list
+    end
+    local at, n = order(); is(at[6554] < at[72], true, "no shield: Pummel")
+    off = 1; local with, m = order(); is(with[72] < with[6554], true, "shield: Shield Bash"); is(m, n, "none lost")
+    GetPartyAssignment = function(what, unit) return what == "MAINTANK" and unit == "raid1" end
+    is(t.ClassicMainTank("raid1"), true, "main tank"); is(t.ClassicMainTank("raid2"), false, "not one")
+    local set, fight = {}, true
+    function InCombatLockdown() return fight end
+    C_CVar = { SetCVar = function(k, v) set[k] = v end, SetCVarBitfield = function(k, _, v) set[k] = v end }
+    VuloPlatesDB = { global = { heldCVars = { nameplates = { nameplateOverlapH = "0.8", nameplateStackingTypes = true, nameplateMinScale = "0.8" } } } }
+    VuloPlatesCharDB = { heldCVars = { nameplates = { nameplateShowEnemyPets = "1" } } }
+    t.ClassicGiveBack(); is(next(set), nil, "not in a fight"); fight = false
+    t.ClassicGiveBack()
+    is(set.nameplateOverlapH, "0.8", "account value"); is(set.nameplateShowEnemyPets, "1", "character value"); is(set.nameplateStackingTypes, true, "the bit")
+    is(set.nameplateMinScale, nil, "a scale stays"); is(next(VuloPlatesCharDB.heldCVars.nameplates), nil, "given back once")
+    VuloPlatesDB, VuloPlatesCharDB = nil, nil; t.ClassicGiveBack()
+end
 
 -- Overpower ---------------------------------------------------------------------
 do

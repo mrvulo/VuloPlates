@@ -14,11 +14,7 @@ local function menuSkinned()
     if qol and qol.active and qol.db and qol.db.skinGameMenu then return suite end
 end
 
-local dressed
-local function dress(button)
-    local suite = not dressed and menuSkinned()
-    if not suite then return end
-    dressed = true
+local function dress(button, suite)
     button:SetHeight(button:GetHeight() + 4)        -- as the others there
     for _, region in ipairs({ button:GetRegions() }) do
         if region:IsObjectType("Texture") then region:SetAlpha(0) end
@@ -50,8 +46,7 @@ end
 -- Size, font and colour of the text come from a button beside ours: whatever
 -- is set over there, the two are alike.
 local function match(menu, button)
-    dress(button)       -- the look may have been switched on since
-    if not (dressed and menu.buttonPool) then return end
+    if not menu.buttonPool then return end
     for other in menu.buttonPool:EnumerateActive() do
         if other:GetText() == _G.MACROS then
             local theirs, ours = other:GetFontString(), button:GetFontString()
@@ -69,9 +64,11 @@ local add = ns.UI.AddGameMenuButton
 function ns.UI:AddGameMenuButton()
     add(self)
     EventUtil.ContinueOnAddOnLoaded("Blizzard_GameMenu", function()
-        local button, menu = ns.gameMenuButton, _G.GameMenuFrame
-        if not (button and menu) then return end
-        dress(button)
+        -- At login, as that addon does it: switched on later, its own buttons
+        -- change with the next reload, and so does ours.
+        local button, menu, suite = ns.gameMenuButton, _G.GameMenuFrame, menuSkinned()
+        if not (button and menu and suite) then return end
+        dress(button, suite)
         hooksecurefunc(menu, "Layout", function(laid) match(laid, button) end)
     end)
 end

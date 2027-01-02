@@ -29,6 +29,7 @@ frame:SetScript("OnEvent", function(_, event, name)
             ns.Takeover.Capture()       -- at logout again: what was changed since
         elseif ns.besideClassicUI and event == "PLAYER_LOGIN" then
             -- said once per character, or a fresh install looks broken
+            ns.ClassicGiveBack()
             if type(VuloPlatesCharDB) ~= "table" then VuloPlatesCharDB = {} end
             if not VuloPlatesCharDB.besideSaid then
                 VuloPlatesCharDB.besideSaid = true

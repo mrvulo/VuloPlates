@@ -31,6 +31,7 @@ function Colors.RefreshContext()
     -- Forever has no specialisations; whether the client ever reports a TANK
     -- role is open, hence the manual switch.
     ctx.isTank = db.assumeTank or UnitGroupRolesAssigned("player") == "TANK"
+        or (ns.ClassicMainTank and ns.ClassicMainTank("player")) or false
 end
 
 function Colors.RefreshAll()
@@ -98,6 +99,7 @@ local function threatColor(db, unit, kind)
         if db.offTankAggroEnabled then
             local role = UnitGroupRolesAssigned(unit .. "target")
             if ns.CanRead(role) and role == "TANK" then return db.offTankAggro end
+            if ns.ClassicMainTank and ns.ClassicMainTank(unit .. "target") then return db.offTankAggro end
         end
         return db.tankNoAggro
     end

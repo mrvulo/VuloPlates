@@ -62,6 +62,18 @@ CLASSIC = {
         ("this addon is for World of Warcraft: Forever\"\n        .. \" (interface 16001) and does",
          "this addon is for World of Warcraft: Forever,\"\n        .. \" Classic Era and Burning Crusade Anniversary and does", 1),
     ],
+    # there the client fades all but the target by itself, on top of our own fading
+    "Modules/Nameplates/Nameplates.lua": [
+        ("    nameplateShowClassColor = \"1\",\n}\n",
+         "    nameplateShowClassColor = \"1\",\n}\n"
+         "if ns.isClassic then CVARS.nameplateNotSelectedAlpha = \"1\" end\n", 1)],
+    "Modules/Nameplates/Colors.lua": [
+        ("UnitGroupRolesAssigned(\"player\") == \"TANK\"\n",
+         "UnitGroupRolesAssigned(\"player\") == \"TANK\"\n"
+         "        or (ns.ClassicMainTank and ns.ClassicMainTank(\"player\")) or false\n", 1),
+        ("            if ns.CanRead(role) and role == \"TANK\" then return db.offTankAggro end\n",
+         "            if ns.CanRead(role) and role == \"TANK\" then return db.offTankAggro end\n"
+         "            if ns.ClassicMainTank and ns.ClassicMainTank(unit .. \"target\") then return db.offTankAggro end\n", 1)],
     "Modules/Nameplates/Kick.lua": [
         ("local PLAYER_SPELLS = {", "local PLAYER_SPELLS = ns.ClassicSpells and ns.ClassicSpells.kick or {", 1)],
     "Modules/Nameplates/AuraStyle.lua": [
@@ -80,6 +92,10 @@ CLASSIC = {
         ("or form == BATTLE_STANCE\n",
          "or form == BATTLE_STANCE\n"
          "        or (ns.isClassic and C_Spell.IsSpellUsable(overpower) == true)\n", 1),
+        # the chance is open and the client still says no (no rage): pale, not gone
+        ("    if battle then\n",
+         "    local short = ns.isClassic and open and C_Spell.IsSpellUsable(overpower) ~= true\n"
+         "    if battle and not short then\n", 1),
         ("ranks = { 9896,", "ranks = ns.ClassicSpells and ns.ClassicSpells.rip or { 9896,", 1),
         ("ranks = { 31016,", "ranks = ns.ClassicSpells and ns.ClassicSpells.eviscerate or { 31016,", 1)],
     # the settings window: other art there, and it folds up and changes its size

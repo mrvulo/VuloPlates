@@ -26,13 +26,15 @@ end
 ns.ClassicSpells = {
     kick = {
         38768, 1769, 1768, 1767, 1766,                          -- Kick
+        6554, 6552,                                             -- Pummel (see orderKicks)
         29704, 1672, 1671, 72,                                  -- Shield Bash
-        6554, 6552,                                             -- Pummel
         2139,                                                   -- Counterspell
         25454, 10414, 10413, 10412, 8046, 8045, 8044, 8042,     -- Earth Shock
         15487,                                                  -- Silence
         34490,                                                  -- Silencing Shot
+        410176,                                                 -- Skull Bash (Season of Discovery)
         16979,                                                  -- Feral Charge
+        425609,                                                 -- Rebuke (Season of Discovery)
     },
     magic    = { 370, 8012, 527, 988, 30449 },                  -- Purge, Dispel Magic, Spellsteal
     magicPet = { 19505, 19731, 19734, 19736, 27276, 27277 },    -- Devour Magic
@@ -40,6 +42,59 @@ ns.ClassicSpells = {
     rip      = { 27008, 9896, 9894, 9752, 9493, 9492, 1079 },
     eviscerate = { 26865, 31016, 11300, 11299, 8624, 8623, 6762, 6761, 6760, 2098 },
 }
+
+-- A warrior may know Pummel and Shield Bash. With a shield in hand it is the
+-- bash that can be used, without one it is not.
+local PUMMEL, BASH = { 6554, 6552 }, { 29704, 1672, 1671, 72 }
+local function orderKicks()
+    local id = GetInventoryItemID("player", INVSLOT_OFFHAND or 17)
+    local class, sub
+    if id then class, sub = select(6, C_Item.GetItemInfoInstant(id)) end
+    local shield = class == Enum.ItemClass.Armor and sub == Enum.ItemArmorSubclass.Shield
+    local list, at = ns.ClassicSpells.kick, 5
+    for _, ranks in ipairs(shield and { BASH, PUMMEL } or { PUMMEL, BASH }) do
+        for _, rank in ipairs(ranks) do at = at + 1; list[at] = rank end
+    end
+    if ns.NP and ns.NP.mod.active then ns.NP.Kick.Resolve() end
+end
+if UnitClassBase("player") == "WARRIOR" then
+    local hand = CreateFrame("Frame")
+    hand:RegisterEvent("PLAYER_LOGIN")
+    hand:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
+    hand:SetScript("OnEvent", orderKicks)
+end
+
+-- Without the group finder's roles a raid names its tanks "main tank".
+function ns.ClassicMainTank(unit)
+    return GetPartyAssignment("MAINTANK", unit) == true
+end
+
+-- ---------------------------------------------------------------------------
+-- Beside VuloClassicUI's nameplates none of our start runs, so client values we
+-- changed earlier are handed back here. The three scales stay noted: that addon
+-- holds them at the same value for its own plates.
+-- ---------------------------------------------------------------------------
+local THEIRS = { nameplateMinScale = true, nameplateMaxScale = true, nameplateSelectedScale = true }
+
+function ns.ClassicGiveBack()
+    if InCombatLockdown() then return end           -- the next login then
+    for _, root in ipairs({ type(VuloPlatesDB) == "table" and VuloPlatesDB.global or false, VuloPlatesCharDB or false }) do
+        local all = type(root) == "table" and root.heldCVars
+        local held = type(all) == "table" and all.nameplates
+        for name, value in pairs(type(held) == "table" and held or {}) do
+            if not THEIRS[name] then
+                if name == "nameplateStackingTypes" then
+                    if Enum.NamePlateStackType then
+                        pcall(C_CVar.SetCVarBitfield, name, Enum.NamePlateStackType.Enemy, value and true or false)
+                    end
+                else
+                    pcall(C_CVar.SetCVar, name, value)
+                end
+                held[name] = nil
+            end
+        end
+    end
+end
 
 -- ---------------------------------------------------------------------------
 -- Combo points sit on the target here, and the client has a function of its

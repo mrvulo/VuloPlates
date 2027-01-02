@@ -7,6 +7,12 @@ Classic Era, Season of Discovery and Burning Crusade Anniversary:
 - Warriors: the Overpower icon now also shows, pale, in Defensive and Berserker
   Stance after your target has dodged. In Season of Discovery the rune Taste for
   Blood is known too.
+- Warriors: with too little rage the Overpower icon turns pale while the chance
+  lasts; it used to vanish.
+- Season of Discovery: Skull Bash and Rebuke count as your interrupt. Warriors
+  get Pummel or Shield Bash, by what they hold.
+- Plates that are not your target are no longer faded twice.
+- A raid's main tanks count as tanks in the threat colours.
 - The settings window can be made larger or smaller at its lower right corner,
   and folded up to a small bar with the button next to the X.
 - The window's metal frame is straight on the right, with no shadow beside it.

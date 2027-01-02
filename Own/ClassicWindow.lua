@@ -75,12 +75,6 @@ local function buildBar(f)
 
     local function open()
         UI:HideTooltip()
-        if bar.moved then
-            f:ClearAllPoints()
-            f:SetPoint("TOPRIGHT", UIParent, "BOTTOMLEFT", bar:GetRight(), bar:GetTop())
-            keepPlace(f)
-        end
-        bar:Hide()
         if not f:IsShown() then UI:ToggleMainFrame() end
     end
     local close = redButton(bar, "Minimize", function() bar:Hide() end)
@@ -111,6 +105,18 @@ local function foldUp(f)
     bar:Show()
 end
 
+-- The window opens, whichever way: where the bar was dragged to, and without it.
+local function unfold(f)
+    local bar = f.foldedBar
+    if not (bar and bar:IsShown()) then return end
+    if bar.moved then
+        f:ClearAllPoints()
+        f:SetPoint("TOPRIGHT", UIParent, "BOTTOMLEFT", bar:GetRight(), bar:GetTop())
+        keepPlace(f)
+    end
+    bar:Hide()
+end
+
 -- ---------------------------------------------------------------------------
 -- The corner to draw at
 -- ---------------------------------------------------------------------------
@@ -119,7 +125,7 @@ local function buildGrip(f)
     f:SetResizable(true)
     local grip = CreateFrame("Button", nil, f)
     grip:SetSize(16, 16)
-    grip:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -3, 3)
+    grip:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -5, 5)
     grip:SetFrameLevel(f:GetFrameLevel() + 36)          -- above the window's metal
     grip:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
     grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
@@ -175,22 +181,16 @@ end
 -- ---------------------------------------------------------------------------
 local OUT = 2
 
--- In the client's art the upper right corner has its rail one unit further out
--- than the edge below it: a step in the line (measured on screenshots). The
--- corner moves in by that, in whole pixels; the edge hangs on the corner and
--- keeps its place.
+-- The layout hangs the right edge eight units off its corners, one way at the
+-- top and the other at the bottom, and the client makes a step of it. Edge and
+-- corners are cut so that they meet without any offset (measured in the game,
+-- 2027-01-02), so that is how it hangs here.
 local function straighten(art)
-    local corner, edge = art.TopRightCorner, art.RightEdge
-    local layout = NineSliceUtil.GetLayout and NineSliceUtil.GetLayout(ns.theme.window.layout)
-    local was = layout and layout.RightEdge
-    if not (corner and edge and was) then return end
-    local px = ns:Pixel(art, 1)
-    local step = math.max(1, math.floor(1 / px + 0.5)) * px
-    corner:ClearAllPoints()
-    corner:SetPoint("TOPRIGHT", art, "TOPRIGHT", -step, 0)
+    local edge, top, bottom = art.RightEdge, art.TopRightCorner, art.BottomRightCorner
+    if not (edge and top and bottom) then return end
     edge:ClearAllPoints()
-    edge:SetPoint("TOPRIGHT", corner, "BOTTOMRIGHT", (was.x or 0) + step, was.y or 0)
-    edge:SetPoint("BOTTOMRIGHT", art.BottomRightCorner, "TOPRIGHT", was.x1 or 0, was.y1 or 0)
+    edge:SetPoint("TOPRIGHT", top, "BOTTOMRIGHT", 0, 0)
+    edge:SetPoint("BOTTOMRIGHT", bottom, "TOPRIGHT", 0, 0)
 end
 
 local function metal(f)
@@ -198,7 +198,7 @@ local function metal(f)
     local art = f._vfWindowArt
     if type(art) ~= "table" then return end
     art:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", OUT, -OUT)
-    ns.PixelLayout(art, straighten, "rail")
+    straighten(art)
 end
 
 -- Called once per window, when Create.lua has made the close button.
@@ -210,7 +210,14 @@ function ns.ClassicDressWindow(f, titleBar, close)
     fold:SetPoint("RIGHT", close, "LEFT", 10, 0)
     tip(fold, L["Minimize"])
     buildGrip(f)
-    f:HookScript("OnShow", function() if f.foldedBar then f.foldedBar:Hide() end end)
+    f:HookScript("OnShow", unfold)
+    -- a new interface scale while it is open: back onto the screen
+    local screen = CreateFrame("Frame", nil, f)
+    screen:RegisterEvent("UI_SCALE_CHANGED")
+    screen:RegisterEvent("DISPLAY_SIZE_CHANGED")
+    screen:SetScript("OnEvent", function()
+        if f:IsShown() and ns.UI:FitMainFrame() then relayout() end
+    end)
     metal(f)
     local bg = f._vcBG
     if bg then

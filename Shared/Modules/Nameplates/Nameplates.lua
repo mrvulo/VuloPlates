@@ -398,6 +398,7 @@ local CVARS = {
     -- (ShowClassColorInNameplate, the retail sibling, does not exist here.)
     nameplateShowClassColor = "1",
 }
+if ns.isClassic then CVARS.nameplateNotSelectedAlpha = "1" end
 
 local showEnemies
 
