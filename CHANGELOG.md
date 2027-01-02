@@ -6,6 +6,7 @@ Classic Era, Season of Discovery and Burning Crusade Anniversary:
 
 - The settings window can be made larger or smaller at its lower right corner,
   and folded up to a small bar with the button next to the X.
+- The window's metal frame is straight on the right, with no shadow beside it.
 - The X sits in its corner, and the arrows of the selection boxes are clear.
 - Beside VuloClassicUI the button on the game menu looks like the others there.
 - The settings no longer speak of VuloForeverUI, which is for Forever only.

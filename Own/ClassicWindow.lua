@@ -119,7 +119,7 @@ local function buildGrip(f)
     f:SetResizable(true)
     local grip = CreateFrame("Button", nil, f)
     grip:SetSize(16, 16)
-    grip:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -5, 5)
+    grip:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -3, 3)
     grip:SetFrameLevel(f:GetFrameLevel() + 36)          -- above the window's metal
     grip:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
     grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
@@ -167,21 +167,55 @@ local function buildGrip(f)
     f:HookScript("OnHide", stop)        -- Escape with the button still down
 end
 
+-- ---------------------------------------------------------------------------
+-- The metal. Its outer side lies OUT units inside the art's own edge, so the
+-- art reaches out that far: what fills the window then ends under the metal
+-- and not beside it. The soft shadow behind the window fits a flat border, not
+-- this one, and is left out.
+-- ---------------------------------------------------------------------------
+local OUT = 2
+
+-- In the client's art the upper right corner has its rail one unit further out
+-- than the edge below it: a step in the line (measured on screenshots). The
+-- corner moves in by that, in whole pixels; the edge hangs on the corner and
+-- keeps its place.
+local function straighten(art)
+    local corner, edge = art.TopRightCorner, art.RightEdge
+    local layout = NineSliceUtil.GetLayout and NineSliceUtil.GetLayout(ns.theme.window.layout)
+    local was = layout and layout.RightEdge
+    if not (corner and edge and was) then return end
+    local px = ns:Pixel(art, 1)
+    local step = math.max(1, math.floor(1 / px + 0.5)) * px
+    corner:ClearAllPoints()
+    corner:SetPoint("TOPRIGHT", art, "TOPRIGHT", -step, 0)
+    edge:ClearAllPoints()
+    edge:SetPoint("TOPRIGHT", corner, "BOTTOMRIGHT", (was.x or 0) + step, was.y or 0)
+    edge:SetPoint("BOTTOMRIGHT", art.BottomRightCorner, "TOPRIGHT", was.x1 or 0, was.y1 or 0)
+end
+
+local function metal(f)
+    for _, t in ipairs(f._vcShadow or {}) do t:Hide() end
+    local art = f._vfWindowArt
+    if type(art) ~= "table" then return end
+    art:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", OUT, -OUT)
+    ns.PixelLayout(art, straighten, "rail")
+end
+
 -- Called once per window, when Create.lua has made the close button.
 function ns.ClassicDressWindow(f, titleBar, close)
     -- where the client's own windows have it: in the corner's notch
     close:ClearAllPoints()
-    close:SetPoint("TOPRIGHT", f, "TOPRIGHT", 4, 5)
+    close:SetPoint("TOPRIGHT", f, "TOPRIGHT", 4 + OUT, 5)
     local fold = redButton(titleBar, "Smaller", function() foldUp(f) end)
     fold:SetPoint("RIGHT", close, "LEFT", 10, 0)
     tip(fold, L["Minimize"])
     buildGrip(f)
     f:HookScript("OnShow", function() if f.foldedBar then f.foldedBar:Hide() end end)
-    -- the metal is two pixels further in than Forever's; the ground ends under it
+    metal(f)
     local bg = f._vcBG
     if bg then
         bg:ClearAllPoints()
         bg:SetPoint("TOPLEFT", f, "TOPLEFT", -9, -2)
-        bg:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -2, 2)
+        bg:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, 0)
     end
 end
